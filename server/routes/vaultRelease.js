@@ -6,6 +6,7 @@ const requireAuth = require('../middleware/auth');
 const { checkVault } = require('../lib/vaultAuth');
 const { sealVaultKey } = require('../lib/vaultRelease');
 const { extractToken } = require('../lib/viewAsGuard');
+const { isValidEmail } = require('../lib/validateEmail');
 
 const { JWT_SECRET } = require('../lib/jwtSecret');
 
@@ -419,8 +420,10 @@ router.put('/challenge-email', requireAuth, async (req, res) => {
     // Deliberately loose: a single @ with something either side and a dot in
     // the domain. Anything stricter rejects real addresses, and the address
     // is only ever used as an email destination, never as an identifier or in
-    // a query.
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || value.length > 255) {
+    // a query. isValidEmail checks the length before the pattern, which is
+    // what bounds the pattern's polynomial backtracking (CodeQL
+    // js/polynomial-redos); the old inline check ran the regex first.
+    if (!isValidEmail(value)) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
     const user = await queryOne('SELECT email FROM users WHERE id = $1', [req.user.id]);

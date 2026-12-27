@@ -3,6 +3,7 @@ const router = express.Router();
 const { queryOne, queryAll, query } = require('../db/database');
 const auth = require('../middleware/auth');
 const { uploadFile } = require('../lib/r2');
+const { sanitizeLegalHtml } = require('../lib/sanitizeLegalHtml');
 
 const adminOnly = (req, res, next) => {
   if (!req.user.is_admin) return res.status(403).json({ error: 'Admin access required' });
@@ -44,7 +45,8 @@ async function currentVersion(module) {
 router.get('/:module/current', validModule, async (req, res) => {
   const current = await currentVersion(req.params.module);
   if (!current) return res.status(404).json({ error: 'No published version yet' });
-  res.json(current);
+  // Also sanitized on publish; cleaning on read covers versions stored before that.
+  res.json({ ...current, content_html: sanitizeLegalHtml(current.content_html) });
 });
 
 // Whether the logged-in user needs to re-consent to either policy, i.e. their
@@ -118,8 +120,9 @@ router.get('/:module/history', auth, adminOnly, validModule, async (req, res) =>
 // isn't used - Render's filesystem is ephemeral and wouldn't survive the next
 // deploy, so it would be a fake safety net for a legal record).
 router.post('/:module/publish', auth, adminOnly, validModule, async (req, res) => {
-  const { content_html, summary } = req.body;
-  if (!content_html || !content_html.trim()) {
+  const { summary } = req.body;
+  const content_html = sanitizeLegalHtml(req.body.content_html);
+  if (!content_html.trim()) {
     return res.status(400).json({ error: 'Content is required' });
   }
   const module = req.params.module;
