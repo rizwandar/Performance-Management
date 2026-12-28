@@ -24,7 +24,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "node-cron": "^4.2.1",
-    "pdfkit": "^0.20.1",
+    "pdfkit": "^0.21.0",
     "pg": "^8.14.1",
     "sanitize-html": "~2.18.2",
     "stripe": "^23.0.0",
