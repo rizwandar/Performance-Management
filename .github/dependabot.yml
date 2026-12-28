@@ -1,28 +1,9 @@
 version: 2
 updates:
-  # One entry per npm workspace - Dependabot doesn't understand npm
-  # workspaces natively, it needs each package.json pointed at directly.
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    labels: ["dependencies"]
-    # Mobile is dropped from active development (2026-08-26) and, since
-    # 2026-09-25, is no longer an npm workspace at all: it was removed from
-    # the root workspaces array after a react version it pinned was hoisted
-    # over the client's own and blanked production for several hours.
-    #
-    # The original reason for this ignore list was that workspace hoisting
-    # pulled mobile's dependencies into the root lockfile. That is no longer
-    # true. The list is kept because it is harmless and still expresses the
-    # intent (do not open PRs for a deprecated target), but it is no longer
-    # load-bearing. Remove it if mobile work ever resumes.
-    ignore:
-      - dependency-name: "react-native*"
-      - dependency-name: "expo*"
-      - dependency-name: "@expo/*"
-
+  # One entry per package directory. client/ and server/ are independent npm
+  # projects (no longer workspaces of the root, since 2026-12-28), so each
+  # entry updates that directory's own committed package-lock.json, which is
+  # exactly what CI and Render install from. The root has no dependencies.
   - package-ecosystem: "npm"
     directory: "/client"
     schedule:

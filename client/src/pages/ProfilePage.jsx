@@ -871,7 +871,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
     if (!window.confirm(
       "Cancel your premium membership?\n\nYou'll keep full access until the end of your current billing period. " +
       "After that, your account reverts to the Essentials plan, nothing is deleted, and everything you've recorded in " +
-      'the premium sections stays safely stored and becomes visible again the moment you resubscribe.'
+      "your plans stays visible and editable. You just won't be able to add more than the Essentials plan allows."
     )) return
     setCancelling(true)
     setBillingError('')
@@ -2019,7 +2019,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
 
         {!subscription || subscription.plan === 'free' ? (
           <>
-            <p className="text-muted small mb-3">You're on the Essentials plan. Upgrade to unlock every section.</p>
+            <p className="text-muted small mb-3">You're on the Essentials plan. Every section is included; upgrade for more room and a full PDF export.</p>
             <Button variant="outline-primary" onClick={() => navigate('/upgrade')}>See Premium plans</Button>
           </>
         ) : subscription.cancelled_at ? (
@@ -2030,7 +2030,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
             <p className="small mb-3" style={{ color: '#8a6416', lineHeight: 1.6 }}>
               Your subscription stays active until <strong>{formatDate(subscription.current_period_end)}</strong>, then
               it will not renew and you will not be billed again. Nothing is deleted: everything you've recorded in
-              your premium sections stays safely stored, and will unlock again the moment you resubscribe.
+              your plans stays visible and editable afterwards. You just won't be able to add more than the Essentials plan allows.
               You can reinstate your membership any time before then.
             </p>
             <Button variant="outline-primary" onClick={handleReinstate} disabled={reinstating}>

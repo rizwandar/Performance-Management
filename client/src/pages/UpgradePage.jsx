@@ -151,7 +151,7 @@ function SignupTrialCallout() {
 }
 
 export default function UpgradePage() {
-  const { isPremium, plan, signupTrialAvailable } = useSubscription()
+  const { isPremium, isPremiumConfirmed, plan, signupTrialAvailable } = useSubscription()
   const { user } = useAuth()
   const [subscription, setSubscription] = useState(null)
   // Only 'cancelled' ever lands here now - a successful checkout redirects to
@@ -186,7 +186,7 @@ export default function UpgradePage() {
           Choose Your Plan
         </h2>
         <p style={{ color: 'var(--text-muted)', maxWidth: 520, margin: '0 auto', lineHeight: 1.7 }}>
-          In Good Hands is free to start. Upgrade to unlock every section and keep everything your loved ones will need in one place.
+          Every section is free, including the vault. Premium gives you room to record as much as you need, and a full PDF export that includes your vault.
         </p>
 
         {checkoutCancelled && (
@@ -199,7 +199,7 @@ export default function UpgradePage() {
           </div>
         )}
 
-        {isPremium && !checkoutCancelled && (
+        {isPremiumConfirmed && !checkoutCancelled && (
           <div style={{
             display: 'inline-block', marginTop: 16,
             background: 'var(--green-50)', border: '1px solid var(--green-100)',
@@ -227,7 +227,7 @@ export default function UpgradePage() {
           checkColor="var(--text-muted)"
           cta={
             <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', padding: '10px 0' }}>
-              {plan === 'free' ? 'Your current plan' : 'Included in your Premium plan'}
+              {plan === 'free' ? 'Your current plan' : plan === 'premium' ? 'Included in your Premium plan' : 'Free forever'}
             </div>
           }
         />

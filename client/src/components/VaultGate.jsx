@@ -459,7 +459,7 @@ export function VaultLockScreen({ onUnlock, onReset }) {
           <Alert variant="warning">
             Too many incorrect attempts. Your vault is temporarily locked until{' '}
             <strong>{new Date(lockedUntil).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}</strong>.
-            Nothing has been deleted — entering the correct password now will unlock it immediately.
+            Nothing has been deleted. Entering the correct password now will unlock it immediately.
           </Alert>
         )}
         {!isLocked && error && <Alert variant="danger">{error}</Alert>}

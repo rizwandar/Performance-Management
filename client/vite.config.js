@@ -11,6 +11,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@in-good-hands/shared': path.resolve(__dirname, '../shared'),
+      // shared/ has no node_modules of its own. Its imports used to resolve
+      // through the workspace root's hoisted node_modules; client/ and server/
+      // stopped being workspaces on 2026-12-28 (so installs use their own
+      // committed lockfiles), so point shared's dependencies at client's copy.
+      'libphonenumber-js': path.resolve(__dirname, 'node_modules/libphonenumber-js'),
     },
   },
   define: {
