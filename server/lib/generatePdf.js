@@ -478,7 +478,7 @@ function generatePdf(data, outputStream) {
           ? 'A recorded voice message is also included with this entry, available in the online account or via an access link.'
           : `${item.audio_clip_count} recorded voice messages are also included with this entry, available in the online account or via an access link.`;
         doc.font(fonts.italic).fontSize(8).fillColor(palette.accent)
-           .text(`\u{1F3A4} ${phrase}`, LEFT_X, doc.y, { indent: 10, width: PAGE_W - MARGIN * 2 - 10 });
+           .text(phrase, LEFT_X, doc.y, { indent: 10, width: PAGE_W - MARGIN * 2 - 10 });
       }
       doc.moveDown(0.5).fillColor(TEXT);
     });
@@ -516,7 +516,7 @@ function generatePdf(data, outputStream) {
     if (lastMoments.audio_r2_key) {
       // A PDF can't embed playable audio - point to where it can be heard instead.
       doc.font(fonts.italic).fontSize(8).fillColor(palette.accent)
-         .text('\u{1F3A4} A recorded voice message is also included with this entry, available in the online account or via an access link.',
+         .text('A recorded voice message is also included with this entry, available in the online account or via an access link.',
                LEFT_X, doc.y, { indent: 10, width: PAGE_W - MARGIN * 2 - 10 });
     }
     doc.moveDown(0.5).fillColor(TEXT);
@@ -672,7 +672,7 @@ function generatePdf(data, outputStream) {
     doc.rect(LEFT_X, warningY, introW, warningH).fill('#FFF8E6').stroke('#F0D070');
     doc.rect(LEFT_X, warningY, 3, warningH).fill(palette.accent);
     doc.font(fonts.bold).fontSize(8).fillColor('#7A5210')
-       .text('⚠  SENSITIVE INFORMATION', LEFT_X + 12, warningY + 8, { width: introW - 24 });
+       .text('SENSITIVE INFORMATION', LEFT_X + 12, warningY + 8, { width: introW - 24 });
     doc.font(fonts.regular).fontSize(7.5).fillColor('#7A5210')
        .text(
          'This section contains vault-protected information including passwords and legal documents. ' +
