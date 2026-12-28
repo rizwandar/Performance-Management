@@ -294,8 +294,6 @@ export default function PeopleToNotifyPage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="people_to_notify" />
 
