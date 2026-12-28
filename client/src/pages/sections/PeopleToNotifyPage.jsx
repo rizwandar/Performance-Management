@@ -265,7 +265,7 @@ export default function PeopleToNotifyPage() {
               <Col md={6}>
                 <Form.Label>Phone</Form.Label>
                 <Form.Control value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })}
-                  placeholder="e.g. 0400 123 456" />
+                  placeholder="e.g. (555) 123-4567" />
               </Col>
             </Row>
             <Form.Group controlId="peopletonotify-f1" className="mb-3">

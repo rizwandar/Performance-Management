@@ -18,6 +18,9 @@ export default function DoctorsPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess] = useState('')
   const [hasData, setHasData] = useState(false)
 
@@ -33,13 +36,14 @@ export default function DoctorsPage() {
           })
         }
       })
-      .catch(() => setError("We couldn't load your doctors. Please try again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your doctors. Please try again.") })
       .finally(() => setLoading(false))
   }, [])
 
   const set = field => e => setForm(f => ({ ...f, [field]: e.target.value }))
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     setError('')
     setSaving(true)
     try {
@@ -98,7 +102,7 @@ export default function DoctorsPage() {
             <Col md={6}>
               <Form.Label>Primary doctor phone</Form.Label>
               <Form.Control value={form.gp_phone} onChange={set('gp_phone')}
-                placeholder="e.g. (03) 9123 4567" />
+                placeholder="e.g. (555) 123-4567" />
             </Col>
           </Row>
 

@@ -35,6 +35,9 @@ export default function LifesWishesPage() {
   const [loading, setLoading]     = useState(true)
   const [saving, setSaving]       = useState(false)
   const [error, setError]         = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess]     = useState('')
   const [showModal, setShowModal] = useState(false)
   const [editing, setEditing]     = useState(null)
@@ -51,7 +54,7 @@ export default function LifesWishesPage() {
     setLoading(true)
     axios.get(`${API}/sections/lifes-wishes`)
       .then(r => setItems(r.data))
-      .catch(() => setError("We couldn't load your wishes. Please try again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your wishes. Please try again.") })
       .finally(() => setLoading(false))
   }
 
@@ -66,6 +69,7 @@ export default function LifesWishesPage() {
   }
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     if (!form.title.trim()) return setError('Please add a title for this wish.')
     setError('')
     setSaving(true)

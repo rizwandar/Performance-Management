@@ -75,6 +75,10 @@ export default function ProfilePage() {
   const [loading, setLoading]   = useState(true)
   const [saving, setSaving]     = useState(false)
   const [error, setError]       = useState('')
+  // Set when the profile fails to load. The form then holds placeholders, and
+  // saving it would blank the real spouse details and date of birth (and run
+  // the Legacy Contact spouse sync on that blank data), so save refuses.
+  const [profileLoadFailed, setProfileLoadFailed] = useState(false)
   const [success, setSuccess]   = useState('')
   const [checkoutSuccess, setCheckoutSuccess] = useState(false)
 
@@ -244,6 +248,8 @@ export default function ProfilePage() {
         setSecurityQuestion(u.security_question || null)
       })
       .catch(() => {
+        setProfileLoadFailed(true)
+        setError("We couldn't load your profile. Please refresh the page to try again.")
         setForm({
           name:           authUser?.name  || '',
           email:          authUser?.email || '',
@@ -349,6 +355,7 @@ export default function ProfilePage() {
   const set = field => e => setForm(f => ({ ...f, [field]: e.target.value }))
 
   const handleSave = async () => {
+    if (profileLoadFailed) return setError("We couldn't load your saved profile, so saving now could overwrite it. Please refresh the page and try again.")
     if (!form.name.trim()) return setError('Your name is required.')
     setError('')
     setSaving(true)

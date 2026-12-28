@@ -14,6 +14,9 @@ export default function EmergencyContactPage() {
   const [saving, setSaving]   = useState(false)
   const [success, setSuccess] = useState('')
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [form, setForm] = useState({
     emergency_contact_name:         '',
     emergency_contact_relationship: '',
@@ -31,7 +34,7 @@ export default function EmergencyContactPage() {
         emergency_contact_email:        r.data.emergency_contact_email        || '',
         emergency_contact_notes:        r.data.emergency_contact_notes        || '',
       }))
-      .catch(() => {})
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your emergency contact. Please refresh the page to try again.") })
       .finally(() => setLoading(false))
   }, [])
 
@@ -40,6 +43,7 @@ export default function EmergencyContactPage() {
   const notesDictation = useDictation({ getValue: () => form.emergency_contact_notes, setValue: v => setForm(f => ({ ...f, emergency_contact_notes: v })) })
 
   const save = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     setSaving(true)
     setError('')
     try {
@@ -67,6 +71,7 @@ export default function EmergencyContactPage() {
         </p>
 
         {success && <Alert variant="success" className="py-2">{success}</Alert>}
+        {error && <Alert variant="danger" className="py-2">{error}</Alert>}
         {error   && <Alert variant="danger"  className="py-2">{error}</Alert>}
 
         {loading ? (
@@ -89,7 +94,7 @@ export default function EmergencyContactPage() {
               <Col md={6}>
                 <Form.Label>Phone</Form.Label>
                 <Form.Control value={form.emergency_contact_phone} onChange={setField('emergency_contact_phone')}
-                  placeholder="e.g. 0400 123 456" />
+                  placeholder="e.g. (555) 123-4567" />
               </Col>
               <Col md={6}>
                 <Form.Label>Email</Form.Label>

@@ -54,6 +54,9 @@ export default function LastMomentsPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess] = useState('')
   const [hasData, setHasData] = useState(false)
 
@@ -92,7 +95,7 @@ export default function LastMomentsPage() {
         setForm({ message: r.data?.message || '', notes: r.data?.notes || '' })
         setExistingAudioUrl(r.data?.audio_url || null)
       })
-      .catch(() => setError("We couldn't load this section. Please try again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load this section. Please try again.") })
       .finally(() => setLoading(false))
   }, [])
 
@@ -163,6 +166,7 @@ export default function LastMomentsPage() {
   }
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     if (!form.message.trim() && !form.notes.trim() && !recordedBlob && !existingAudioUrl) {
       return setError('Please write, dictate, or record something before saving.')
     }

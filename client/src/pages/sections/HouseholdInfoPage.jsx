@@ -349,7 +349,7 @@ export default function HouseholdInfoPage() {
             <Form.Group controlId="householdinfo-f1" className="mb-3">
               <Form.Label>Contact phone or email</Form.Label>
               <Form.Control value={form.contact} onChange={e => setForm({ ...form, contact: e.target.value })}
-                placeholder="e.g. 13 24 61 or support@provider.com" />
+                placeholder="e.g. 1-800-555-0123 or support@provider.com" />
             </Form.Group>
             <Form.Group controlId="householdinfo-f2">
               <Form.Label>Notes</Form.Label>
