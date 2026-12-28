@@ -93,6 +93,9 @@ export default function FuneralWishesPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess] = useState('')
   const [hasData, setHasData] = useState(false)
 
@@ -135,7 +138,7 @@ export default function FuneralWishesPage() {
           })
         }
       })
-      .catch(() => setError("We couldn't load your wishes. Please try again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your wishes. Please try again.") })
       .finally(() => setLoading(false))
     loadPhotos()
   }, [])
@@ -212,6 +215,7 @@ export default function FuneralWishesPage() {
   const notesDictation           = useDictation({ getValue: () => form.notes,             setValue: v => setForm(f => ({ ...f, notes: v })) })
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     if (!form.burial_preference) return setError('Please select a burial or cremation preference before saving.')
     setError('')
     setSaving(true)

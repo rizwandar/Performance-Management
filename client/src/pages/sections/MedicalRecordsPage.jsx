@@ -21,6 +21,9 @@ export default function MedicalRecordsPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess] = useState('')
   const [hasData, setHasData] = useState(false)
 
@@ -43,7 +46,7 @@ export default function MedicalRecordsPage() {
           })
         }
       })
-      .catch(() => setError("We couldn't load your medical records. Please try again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your medical records. Please try again.") })
       .finally(() => setLoading(false))
   }, [])
 
@@ -53,6 +56,7 @@ export default function MedicalRecordsPage() {
   }))
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     setError('')
     setSaving(true)
     try {

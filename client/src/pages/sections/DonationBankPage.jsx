@@ -33,6 +33,9 @@ export default function DonationBankPage() {
   const [loading, setLoading] = useState(false)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess] = useState('')
 
   useEffect(() => {
@@ -45,6 +48,8 @@ export default function DonationBankPage() {
     setLoading(true)
     axios.post(`${API}/sections/donation-bank/view`, { vault_password: pw })
       .then(r => {
+        setLoadFailed(false)
+        setError('')
         if (r.data && (r.data.organ_donation || r.data.organ_donation_details)) {
           setHasData(true)
           setForm({
@@ -56,7 +61,7 @@ export default function DonationBankPage() {
           setForm(empty)
         }
       })
-      .catch(() => setError("We couldn't load your donation preferences. Please try locking and unlocking again."))
+      .catch(() => { setLoadFailed(true); setError("We couldn't load your donation preferences. Please try locking and unlocking again.") })
       .finally(() => setLoading(false))
   }
 
@@ -79,6 +84,7 @@ export default function DonationBankPage() {
     : 'locked'
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     setError('')
     setSaving(true)
     try {

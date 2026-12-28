@@ -51,7 +51,7 @@ export default function LifesWishesPage() {
     setLoading(true)
     axios.get(`${API}/sections/lifes-wishes`)
       .then(r => setItems(r.data))
-      .catch(() => setError("We couldn't load your wishes. Please try again."))
+      .catch(() => { setError("We couldn't load your wishes. Please try again.") })
       .finally(() => setLoading(false))
   }
 

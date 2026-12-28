@@ -340,7 +340,7 @@ export default function FinancialAffairsPage() {
                 <Form.Control
                   value={form.contact_phone}
                   onChange={e => setForm({ ...form, contact_phone: e.target.value })}
-                  placeholder="e.g. 1300 123 456"
+                  placeholder="e.g. 1-800-555-0123"
                 />
               </Col>
             </Row>

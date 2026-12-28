@@ -55,6 +55,9 @@ export default function HowToBeRememberedPage() {
   const [loading, setLoading]   = useState(true)
   const [saving, setSaving]     = useState(false)
   const [error, setError]       = useState('')
+  // Set when the initial load fails. Saving then would overwrite the real
+  // record with the empty form, so save refuses until a reload succeeds.
+  const [loadFailed, setLoadFailed] = useState(false)
   const [success, setSuccess]   = useState('')
   const [form, setForm] = useState({
     life_story:     '',
@@ -74,7 +77,7 @@ export default function HowToBeRememberedPage() {
           legacy_message: u.legacy_message || '',
         })
       })
-      .catch(() => {})
+      .catch(() => { setLoadFailed(true); setError("We couldn't load this section. Please refresh the page to try again.") })
       .finally(() => setLoading(false))
   }, [])
 
@@ -88,6 +91,7 @@ export default function HowToBeRememberedPage() {
   const legacyMessageDictation = useDictation({ getValue: () => form.legacy_message, setValue: v => setForm(f => ({ ...f, legacy_message: v })) })
 
   const handleSave = async () => {
+    if (loadFailed) { setError("We couldn't load your saved details, so saving now could overwrite them. Please refresh the page and try again."); return }
     setSaving(true)
     setError('')
     try {
@@ -115,8 +119,8 @@ export default function HowToBeRememberedPage() {
         secondaryAction={<ShareSectionTrigger section="how_to_be_remembered" sectionLabel="How I'd Like to Be Remembered" />}
       />
 
-      {success && <Alert variant="success">{success}</Alert>}
-      {error   && <Alert variant="danger">{error}</Alert>}
+      {/* Save feedback sits next to the Save button below; only a load failure is shown up here. */}
+      {loadFailed && error && <Alert variant="danger">{error}</Alert>}
 
       {/* My Life Story */}
       <div style={{ background: 'var(--parchment)', borderRadius: 12, padding: '24px', marginBottom: 20, border: '1px solid var(--border)' }}>
@@ -215,7 +219,7 @@ export default function HowToBeRememberedPage() {
         </Button>
       </div>
       {success && <Alert variant="success" className="mt-3">{success}</Alert>}
-      {error   && <Alert variant="danger"  className="mt-3">{error}</Alert>}
+      {!loadFailed && error && <Alert variant="danger" className="mt-3">{error}</Alert>}
 
       <ShareSectionHistory section="how_to_be_remembered" />
 
