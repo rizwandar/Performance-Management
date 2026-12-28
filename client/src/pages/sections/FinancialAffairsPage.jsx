@@ -232,7 +232,7 @@ export default function FinancialAffairsPage() {
           <p style={{ fontSize: '2rem', marginBottom: 8 }}>💼</p>
           <p className="mb-1" style={{ fontWeight: 600 }}>No financial records yet</p>
           <p className="text-muted small mb-0">
-            Add bank accounts, investments, insurance policies, and any debts.
+            Add bank accounts, investments, pensions, and any debts. Insurance has its own section.
           </p>
         </div>
       ) : (
@@ -344,7 +344,7 @@ export default function FinancialAffairsPage() {
                 />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="financialaffairs-f1" className="mb-3">
               <Form.Label>Notes</Form.Label>
               <Form.Control
                 as="textarea" rows={3}

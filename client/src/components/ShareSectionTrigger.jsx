@@ -81,16 +81,16 @@ export default function ShareSectionTrigger({ section, sectionLabel, isVaultSect
             </p>
             {modalSuccess && <Alert variant="success" className="py-2">{modalSuccess}</Alert>}
             {modalError && <Alert variant="danger" className="py-2">{modalError}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group controlId="sharesectiontrigger-f1" className="mb-3">
               <Form.Label className="small fw-semibold">Their name</Form.Label>
               <Form.Control value={form.recipient_name} onChange={set('recipient_name')} placeholder="e.g. Jamie Smith" />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="sharesectiontrigger-f2" className="mb-3">
               <Form.Label className="small fw-semibold">Their email</Form.Label>
               <Form.Control type="email" value={form.recipient_email} onChange={set('recipient_email')} placeholder="jamie@example.com" />
             </Form.Group>
             {isVaultSection && (
-              <Form.Group className="mb-1">
+              <Form.Group controlId="sharesectiontrigger-f3" className="mb-1">
                 <Form.Label className="small fw-semibold">Your vault password</Form.Label>
                 <PasswordInput value={form.vault_password} onChange={set('vault_password')} placeholder="Required to share vault-protected information" />
                 <p className="text-muted small mt-1 mb-0">

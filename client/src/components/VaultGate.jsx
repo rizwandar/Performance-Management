@@ -175,7 +175,7 @@ export function VaultSetupScreen({ onSetup }) {
 
         <Row className="g-3 mb-3">
           <Col md={6}>
-            <Form.Group>
+            <Form.Group controlId="vaultgate-f1">
               <Form.Label style={{ fontWeight: 600 }}>Vault password</Form.Label>
               <PasswordInput
                 value={pw}
@@ -186,7 +186,7 @@ export function VaultSetupScreen({ onSetup }) {
           </Col>
 
           <Col md={6}>
-            <Form.Group>
+            <Form.Group controlId="vaultgate-f2">
               <Form.Label style={{ fontWeight: 600 }}>Confirm vault password</Form.Label>
               <PasswordInput
                 value={confirm}
@@ -197,7 +197,7 @@ export function VaultSetupScreen({ onSetup }) {
           </Col>
         </Row>
 
-        <Form.Group className="mb-4">
+        <Form.Group controlId="vaultgate-f3" className="mb-4">
           <Form.Label style={{ fontWeight: 600 }}>Password hint <span className="text-muted" style={{ fontWeight: 400 }}>(optional)</span></Form.Label>
           <Form.Control
             value={hint}
@@ -416,7 +416,7 @@ export function VaultLockScreen({ onUnlock, onReset }) {
 
           {resetError && <Alert variant="danger">{resetError}</Alert>}
 
-          <Form.Group className="mb-4">
+          <Form.Group controlId="vaultgate-f4" className="mb-4">
             <Form.Label style={{ fontWeight: 600 }}>Confirm with your account password</Form.Label>
             <PasswordInput
               value={accountPw}
@@ -464,7 +464,7 @@ export function VaultLockScreen({ onUnlock, onReset }) {
         )}
         {!isLocked && error && <Alert variant="danger">{error}</Alert>}
 
-        <Form.Group className="mb-4">
+        <Form.Group controlId="vaultgate-f5" className="mb-4">
           <Form.Label style={{ fontWeight: 600 }}>Vault password</Form.Label>
           <PasswordInput
             ref={inputRef}

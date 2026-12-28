@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
 
           {!submitted && (
             <Form onSubmit={handleSubmit}>
-              <Form.Group className="mb-3">
+              <Form.Group controlId="forgotpassword-f1" className="mb-3">
                 <Form.Label>Email Address</Form.Label>
                 <Form.Control
                   type="email"
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
                   date here would collect something nothing checks. See
                   server/lib/passwordResetMethod.js. */}
               {method === 'security_question' && (
-                <Form.Group className="mb-3">
+                <Form.Group controlId="forgotpassword-f2" className="mb-3">
                   <Form.Label>
                     {loadingQuestion ? 'Loading your security question...' : question || 'Security question answer'}
                   </Form.Label>

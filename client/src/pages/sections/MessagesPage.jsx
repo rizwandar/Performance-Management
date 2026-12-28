@@ -401,7 +401,7 @@ export default function MessagesPage() {
                   placeholder="e.g. My daughter, my closest friend" />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="messages-f1" className="mb-3">
               <div className="d-flex justify-content-between align-items-center mb-1">
                 <Form.Label className="mb-0">Your message</Form.Label>
                 <DictateButton dictation={dictation} />

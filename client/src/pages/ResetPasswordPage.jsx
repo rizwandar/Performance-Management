@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
           {rateLimited && <Alert variant="danger">{rateLimitMessage(countdown)}</Alert>}
           {!rateLimited && status && <Alert variant={status.type}>{status.msg}</Alert>}
           <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="resetpassword-f1" className="mb-3">
               <Form.Label>New password</Form.Label>
               <PasswordInput
                 value={form.password}
@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
               />
               <PasswordRequirements password={form.password} />
             </Form.Group>
-            <Form.Group className="mb-4">
+            <Form.Group controlId="resetpassword-f2" className="mb-4">
               <Form.Label>Confirm new password</Form.Label>
               <PasswordInput
                 value={form.confirm}

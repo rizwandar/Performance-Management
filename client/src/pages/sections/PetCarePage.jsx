@@ -200,7 +200,7 @@ export default function PetCarePage() {
               </Col>
             </Row>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="petcare-f1" className="mb-3">
               <Form.Label>Special needs / care instructions</Form.Label>
               <Form.Control as="textarea" rows={2} value={form.special_needs}
                 onChange={e => setForm({ ...form, special_needs: e.target.value })}
@@ -237,7 +237,7 @@ export default function PetCarePage() {
               </Row>
             </div>
 
-            <Form.Group>
+            <Form.Group controlId="petcare-f2">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Additional notes</Form.Label>
                 <DictateButton dictation={notesDictation} />

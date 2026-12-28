@@ -226,12 +226,12 @@ export default function LifesWishesPage() {
         <Modal.Body>
           {error && <Alert variant="danger">{error}</Alert>}
           <Form>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="lifeswishes-f1" className="mb-3">
               <Form.Label>Title <span style={{ color: 'var(--danger)' }}>*</span></Form.Label>
               <Form.Control value={form.title} onChange={e => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. See the Northern Lights, Write my memoir, Learn to surf" autoFocus />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="lifeswishes-f2" className="mb-3">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Description / Notes</Form.Label>
                 <DictateButton dictation={descriptionDictation} />
@@ -241,7 +241,7 @@ export default function LifesWishesPage() {
                 placeholder="A bit more about this wish: where, with whom, why it matters, any plans..." />
               {descriptionDictation.supported && <DictationDisclosure />}
             </Form.Group>
-            <Form.Group>
+            <Form.Group controlId="lifeswishes-f3">
               <Form.Label>Status</Form.Label>
               <Form.Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
                 <option value="dream">Dream (not started yet)</option>

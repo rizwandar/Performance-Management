@@ -55,7 +55,7 @@ export default function ReportDeathPage() {
           {status && <Alert variant={status.type}>{status.msg}</Alert>}
 
           <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="reportdeath-f1" className="mb-3">
               <Form.Label>Their account email address</Form.Label>
               <Form.Control
                 type="email"
@@ -65,7 +65,7 @@ export default function ReportDeathPage() {
                 required
               />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="reportdeath-f2" className="mb-3">
               <Form.Label>Your name</Form.Label>
               <Form.Control
                 value={form.reporter_name}
@@ -73,7 +73,7 @@ export default function ReportDeathPage() {
                 required
               />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="reportdeath-f3" className="mb-3">
               <Form.Label>Your relationship to them <span className="text-muted">(optional)</span></Form.Label>
               <Form.Control
                 value={form.reporter_relationship}
@@ -81,7 +81,7 @@ export default function ReportDeathPage() {
                 placeholder="e.g. spouse, sibling, friend, colleague"
               />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="reportdeath-f4" className="mb-3">
               <Form.Label>Your email address</Form.Label>
               <Form.Control
                 type="email"
@@ -91,7 +91,7 @@ export default function ReportDeathPage() {
                 required
               />
             </Form.Group>
-            <Form.Group className="mb-4">
+            <Form.Group controlId="reportdeath-f5" className="mb-4">
               <Form.Label>Your phone number <span className="text-muted">(optional)</span></Form.Label>
               <Form.Control
                 type="tel"

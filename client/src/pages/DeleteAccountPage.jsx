@@ -23,13 +23,13 @@ export default function DeleteAccountPage() {
           </h4>
           {p('You can delete your account directly from within the In Good Hands app or website:')}
           {li([
-            'Log in to your account at ingoodhands.com.au or in the mobile app.',
-            'Go to My Profile (tap the profile icon or your name in the navigation).',
+            'Sign in to your account at ingoodhandsplan.com.',
+            'Go to My Profile, then Settings.',
             'Scroll down to the Delete Account section.',
             'Enter your account password to confirm. If you have a Digital Vault set up, you will also need to enter your vault password.',
             'Tap or click Delete Account. Your account will be permanently deleted immediately.',
           ])}
-          {p('If you are unable to log in to request deletion, you can email us at hello@ingoodhands.com.au with the subject line "Account Deletion Request" and the email address associated with your account. We will process the request within 30 days.')}
+          {p('If you are unable to log in to request deletion, you can email us at info@ingoodhandsplan.com with the subject line "Account Deletion Request" and the email address associated with your account. We will process the request within 30 days.')}
         </div>
 
         <div style={{ marginBottom: 36 }}>
@@ -53,7 +53,7 @@ export default function DeleteAccountPage() {
           {p('The following data is retained after account deletion:')}
           {li([
             'Security and audit logs (login history, account actions) are retained for 12 months for fraud prevention and security purposes, then automatically deleted.',
-            'Anonymised, non-identifiable aggregate statistics (such as total user count) are not deleted.',
+            'Anonymized, non-identifiable aggregate statistics (such as total user count) are not deleted.',
           ])}
         </div>
 
@@ -63,8 +63,8 @@ export default function DeleteAccountPage() {
           </h4>
           {p('If you have questions about account deletion or your data, contact us at:')}
           <p style={{ color: 'var(--text)', lineHeight: 1.75, marginBottom: 12 }}>
-            <a href="mailto:hello@ingoodhands.com.au" style={{ color: 'var(--green-700)' }}>
-              hello@ingoodhands.com.au
+            <a href="mailto:info@ingoodhandsplan.com" style={{ color: 'var(--green-700)' }}>
+              info@ingoodhandsplan.com
             </a>
           </p>
         </div>

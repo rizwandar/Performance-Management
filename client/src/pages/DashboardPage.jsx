@@ -118,7 +118,7 @@ const GROUPS = [
   {
     id:          'wishes',
     label:       'Your Wishes',
-    description: "How you'd like to be cared for and farewelled.",
+    description: "How you'd like to be cared for, and how you'd like to be laid to rest.",
     cardBg:      'var(--group-wishes-bg, #EEF4EE)',
     cardBorder:  'var(--group-wishes-border, #C4DCC4)',
     startedBorder: 'var(--group-wishes-pill, #5A9A5A)',
@@ -266,7 +266,7 @@ export default function DashboardPage() {
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
           <button type="button" className="btn btn-primary" style={{ fontWeight: 600, padding: '10px 22px', fontFamily: 'var(--ui-font, inherit)' }}
             onClick={() => navigate(nextSection.route)}>
-            Continue my plans →
+            {isNewUser ? 'Start my plans →' : 'Continue my plans →'}
           </button>
           <button type="button" className="btn btn-outline-primary" style={{ fontWeight: 600, padding: '10px 22px', fontFamily: 'var(--ui-font, inherit)' }}
             onClick={() => navigate('/export')}>
@@ -478,8 +478,9 @@ export default function DashboardPage() {
                         </span>
                       </div>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: '6px 0 0', fontFamily: 'var(--body-font, inherit)' }}>
-                        Everything you save in these sections is encrypted. You create a vault password the
-                        first time you open one, and that same password unlocks them.
+                        What you type into these sections is encrypted with a vault password that only you
+                        know. You create it the first time you open one, and that same password unlocks them.
+                        Uploaded files are stored securely but are not sealed with your vault password.
                       </p>
                     </Col>
                   )}

@@ -239,7 +239,7 @@ export default function ChildrenDependantsPage() {
               </Col>
             </Row>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="childrendependants-f1" className="mb-3">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Special needs / care requirements</Form.Label>
                 <DictateButton dictation={specialNeedsDictation} />
@@ -280,7 +280,7 @@ export default function ChildrenDependantsPage() {
               </Row>
             </div>
 
-            <Form.Group>
+            <Form.Group controlId="childrendependants-f2">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Additional notes</Form.Label>
                 <DictateButton dictation={notesDictation} />

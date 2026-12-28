@@ -296,7 +296,7 @@ export default function PropertyPossessionsPage() {
                   placeholder="e.g. Family home, 2019 Toyota Corolla, Grandma's ring" />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="propertypossessions-f1" className="mb-3">
               <Form.Label>Description</Form.Label>
               <Form.Control as="textarea" rows={2} value={form.description}
                 onChange={e => setForm({ ...form, description: e.target.value })}
@@ -315,7 +315,7 @@ export default function PropertyPossessionsPage() {
                   placeholder="Who should receive this?" />
               </Col>
             </Row>
-            <Form.Group>
+            <Form.Group controlId="propertypossessions-f2">
               <Form.Label>Notes</Form.Label>
               <Form.Control as="textarea" rows={2} value={form.notes}
                 onChange={e => setForm({ ...form, notes: e.target.value })}

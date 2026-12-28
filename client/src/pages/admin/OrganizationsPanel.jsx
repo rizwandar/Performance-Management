@@ -107,7 +107,7 @@ function CreateOrgModal({ show, onHide, onCreated, showAlert }) {
         <Modal.Title style={{ fontSize: '1.1rem', color: 'var(--green-900)' }}>New Organization</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="organizationspanel-f1" className="mb-3">
           <Form.Label className="small fw-bold">Organization name</Form.Label>
           <Form.Control value={name} onChange={e => setName(e.target.value)} />
         </Form.Group>
@@ -117,11 +117,11 @@ function CreateOrgModal({ show, onHide, onCreated, showAlert }) {
             <Form.Check key={c} type="checkbox" label={c} checked={categories.includes(c)} onChange={() => toggleCategory(c)} />
           ))}
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="organizationspanel-f2" className="mb-3">
           <Form.Label className="small fw-bold">About (shown to their customers)</Form.Label>
           <Form.Control as="textarea" rows={2} value={about} onChange={e => setAbout(e.target.value)} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="organizationspanel-f3" className="mb-3">
           <Form.Label className="small fw-bold">Plan tier</Form.Label>
           <Form.Select value={planTier} onChange={e => setPlanTier(e.target.value)}>
             <option value="starter">Starter (free, up to 5 customers)</option>
@@ -241,7 +241,7 @@ function OrgDetailModal({ orgId, onHide, showAlert }) {
               {org.logo_url && (
                 <img src={org.logo_url} alt="" width="48" height="48" style={{ borderRadius: 8, border: '1px solid var(--border)' }} />
               )}
-              <Form.Group>
+              <Form.Group controlId="organizationspanel-f4">
                 <Form.Label className="small fw-bold mb-1">Logo</Form.Label>
                 <Form.Control type="file" size="sm" accept="image/svg+xml,image/png,image/jpeg,image/webp" onChange={handleLogoUpload} />
               </Form.Group>

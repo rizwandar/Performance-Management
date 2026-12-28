@@ -174,19 +174,19 @@ function AddStaffModal({ show, onHide, locations, counts, limits, onAdded, showA
         <Modal.Title style={{ fontSize: '1.1rem', color: 'var(--green-900)' }}>Add Staff</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgstaff-f1" className="mb-3">
           <Form.Label className="small fw-bold">Name</Form.Label>
           <Form.Control value={name} onChange={e => setName(e.target.value)} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgstaff-f2" className="mb-3">
           <Form.Label className="small fw-bold">Email</Form.Label>
           <Form.Control type="email" value={email} onChange={e => setEmail(e.target.value)} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgstaff-f3" className="mb-3">
           <Form.Label className="small fw-bold">Temporary password</Form.Label>
           <Form.Control value={password} onChange={e => setPassword(e.target.value)} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgstaff-f4" className="mb-3">
           <Form.Label className="small fw-bold">Role</Form.Label>
           <Form.Select value={orgRole} onChange={e => setOrgRole(e.target.value)}>
             <option value="org_staff" disabled={staffAtCap}>Org Staff{staffAtCap ? ' (plan limit reached)' : ''}</option>

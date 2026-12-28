@@ -49,10 +49,8 @@ function getFonts(fontId) {
 const BRAND = {
   name:    'In Good Hands',
   tagline: 'Your story. Your wishes. In good hands.',
-  phone:   '+61 2 9000 0000',
-  email:   'hello@ingoodhands.com.au',
-  website: 'www.ingoodhands.com.au',
-  abn:     'ABN 00 000 000 000',
+  email:   'info@ingoodhandsplan.com',
+  website: 'www.ingoodhandsplan.com',
 };
 
 // ---------------------------------------------------------------------------
@@ -246,7 +244,7 @@ function addPageFooter(doc, pageNum, palette, fonts) {
   doc.font(fonts.bold).fontSize(7).fillColor(palette.dark)
      .text(BRAND.name, left, bottom - 10, { continued: true, width: width * 0.6 });
   doc.font(fonts.regular).fillColor(MUTED)
-     .text(`  |  ${BRAND.phone}  |  ${BRAND.email}  |  ${BRAND.website}`);
+     .text(`  |  ${BRAND.email}  |  ${BRAND.website}`);
 
   doc.font(fonts.regular).fontSize(7).fillColor(MUTED)
      .text(`Page ${pageNum}`, left, bottom - 10, { align: 'right', width });
@@ -429,8 +427,8 @@ function generatePdf(data, outputStream) {
     noData(doc, fonts);
   } else {
     renderFields(doc, [
-      ['GP name',                 doctors.gp_name],
-      ['GP phone',                doctors.gp_phone],
+      ['Primary doctor name',     doctors.gp_name],
+      ['Primary doctor phone',    doctors.gp_phone],
       ['Hospital preference',     doctors.hospital_preference],
     ], fonts);
   }

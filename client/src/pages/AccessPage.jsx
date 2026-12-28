@@ -134,8 +134,8 @@ function Doctors({ data, documents, countryCode }) {
   if (!data) return <p className="text-muted small">No doctors recorded.</p>
   return (
     <ItemCard>
-      <FieldRow label="GP name"                 value={data.gp_name} />
-      <FieldRow label="GP phone"                value={formatPhone(data.gp_phone, countryCode)} />
+      <FieldRow label="Primary doctor name"     value={data.gp_name} />
+      <FieldRow label="Primary doctor phone"    value={formatPhone(data.gp_phone, countryCode)} />
       <FieldRow label="Hospital preference"     value={data.hospital_preference} />
       <DocumentList documents={documents} />
     </ItemCard>
@@ -680,7 +680,7 @@ function VaultReleasePanel({ token, ownerName, ownerDeceased, countryCode }) {
       </p>
       {error && <Alert variant="danger" className="py-2 small">{error}</Alert>}
       <Form onSubmit={open}>
-        <Form.Group className="mb-2">
+        <Form.Group controlId="access-f1" className="mb-2">
           <Form.Label className="small fw-semibold" style={{ color: 'var(--green-900)' }}>
             Release code
           </Form.Label>

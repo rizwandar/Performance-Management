@@ -211,7 +211,7 @@ export default function RegisterPage() {
           {!rateLimited && error && <Alert variant="danger">{error}</Alert>}
           <Form onSubmit={handleSubmit}>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="register-f1" className="mb-3">
               <Form.Label>Full Name</Form.Label>
               <Form.Control
                 value={form.name}
@@ -221,7 +221,7 @@ export default function RegisterPage() {
               />
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="register-f2" className="mb-3">
               <Form.Label>Email Address</Form.Label>
               <Form.Control
                 type="email"

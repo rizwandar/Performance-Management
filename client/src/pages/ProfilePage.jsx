@@ -941,20 +941,20 @@ immediately.</strong> Only the most recent code opens the vault.</div>
         {pwError   && <Alert variant="danger">{pwError}</Alert>}
         {pwSuccess && <Alert variant="success">{pwSuccess}</Alert>}
 
-        <Form.Group className="mb-3">
+        <Form.Group controlId="profile-f1" className="mb-3">
           <Form.Label>Current password</Form.Label>
           <PasswordInput value={pwForm.current}
             onChange={e => setPwForm(f => ({ ...f, current: e.target.value }))}
             placeholder="Your current password" />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="profile-f2" className="mb-3">
           <Form.Label>New password</Form.Label>
           <PasswordInput value={pwForm.next}
             onChange={e => setPwForm(f => ({ ...f, next: e.target.value }))}
             placeholder="At least 8 characters, one uppercase, one number" />
           <PasswordRequirements password={pwForm.next} />
         </Form.Group>
-        <Form.Group className="mb-4">
+        <Form.Group controlId="profile-f3" className="mb-4">
           <Form.Label>Confirm new password</Form.Label>
           <PasswordInput value={pwForm.confirm}
             onChange={e => setPwForm(f => ({ ...f, confirm: e.target.value }))}
@@ -1053,7 +1053,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
             </Form.Text>
           </Col>
         </Row>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="profile-f4" className="mb-3">
           <Form.Label>Email address</Form.Label>
           <Form.Control type="email" value={form.email} onChange={set('email')} />
           <Form.Text className="text-muted">
@@ -1061,7 +1061,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
           </Form.Text>
         </Form.Group>
 
-        <Form.Group className="mb-3">
+        <Form.Group controlId="profile-f5" className="mb-3">
           <Form.Label>Marital status</Form.Label>
           <Form.Select value={form.marital_status} onChange={set('marital_status')} style={{ maxWidth: 320 }}>
             <option value="">Prefer not to say</option>
@@ -1128,7 +1128,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
         {pwSuccess && <Alert variant="success">{pwSuccess}</Alert>}
         {pwError   && <Alert variant="danger">{pwError}</Alert>}
 
-        <Form.Group className="mb-3">
+        <Form.Group controlId="profile-f6" className="mb-3">
           <Form.Label>Current password</Form.Label>
           <PasswordInput value={pwForm.current} autoComplete="current-password"
             onChange={e => setPwForm(f => ({ ...f, current: e.target.value }))} />
@@ -1200,7 +1200,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
         {showSqForm && (
           <div>
             {sqError && <Alert variant="danger">{sqError}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f7" className="mb-3">
               <Form.Label style={{ fontWeight: 600 }}>Current password</Form.Label>
               <PasswordInput autoComplete="current-password" value={sqForm.current_password}
                 onChange={e => setSqForm(f => ({ ...f, current_password: e.target.value }))}
@@ -1251,7 +1251,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
               use it to reset your password until you set a new one.
             </p>
             {sqRemoveError && <Alert variant="danger">{sqRemoveError}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f8" className="mb-3">
               <Form.Label style={{ fontWeight: 600 }}>Confirm with your current password</Form.Label>
               <PasswordInput value={sqRemovePw}
                 onChange={e => setSqRemovePw(e.target.value)} autoFocus />
@@ -1316,7 +1316,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
             {vaultPwSuccess && <Alert variant="success">{vaultPwSuccess}</Alert>}
             {vaultPwError   && <Alert variant="danger">{vaultPwError}</Alert>}
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f9" className="mb-3">
               <Form.Label style={{ fontWeight: 600 }}>Current vault password</Form.Label>
               <PasswordInput
                 value={vaultPwForm.old_password}
@@ -1348,7 +1348,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                 />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f10" className="mb-3">
               <Form.Label>Password hint <span className="text-muted" style={{ fontWeight: 400 }}>(optional)</span></Form.Label>
               <Form.Control
                 value={vaultPwForm.hint}
@@ -1404,7 +1404,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
               <strong>Change vault password</strong> above instead, nothing will be deleted.
             </p>
             {vaultResetError && <Alert variant="danger">{vaultResetError}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f11" className="mb-3">
               <Form.Label style={{ fontWeight: 600 }}>Confirm with your account password</Form.Label>
               <PasswordInput
                 value={vaultResetPw}
@@ -1466,7 +1466,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                   only to recover this vault. You'll need to answer at least 3 correctly to recover.
                 </p>
                 {recoveryError && <Alert variant="danger">{recoveryError}</Alert>}
-                <Form.Group className="mb-3">
+                <Form.Group controlId="profile-f12" className="mb-3">
                   <Form.Label style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                   <PasswordInput value={recoverySetupPw}
                     onChange={e => setRecoverySetupPw(e.target.value)}
@@ -1491,7 +1491,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                   password afterwards, a full reset (deleting all vault data) will be the only option.
                 </p>
                 {recoveryDisableError && <Alert variant="danger">{recoveryDisableError}</Alert>}
-                <Form.Group className="mb-3">
+                <Form.Group controlId="profile-f13" className="mb-3">
                   <Form.Label style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                   <PasswordInput value={recoveryDisablePw}
                     onChange={e => setRecoveryDisablePw(e.target.value)}
@@ -1576,7 +1576,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                 </p>
               </div>
               {thresholdError && <Alert variant="danger">{thresholdError}</Alert>}
-              <Form.Group className="mb-3">
+              <Form.Group controlId="profile-f14" className="mb-3">
                 <Form.Label className="small" style={{ fontWeight: 600 }}>
                   Delete after this many wrong attempts in a row
                 </Form.Label>
@@ -1584,7 +1584,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                   onChange={e => setDestroyThresholdInput(e.target.value)} />
                 <Form.Text className="text-muted">Between 3 and 1000. We suggest {DEFAULT_DESTROY_SUGGESTION}.</Form.Text>
               </Form.Group>
-              <Form.Group className="mb-3">
+              <Form.Group controlId="profile-f15" className="mb-3">
                 <Form.Label className="small" style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                 <PasswordInput value={destroyThresholdPw}
                   onChange={e => setDestroyThresholdPw(e.target.value)}
@@ -1619,7 +1619,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                 briefly every {lockoutAfter}, which are the normal protections.
               </p>
               {thresholdError && <Alert variant="danger">{thresholdError}</Alert>}
-              <Form.Group>
+              <Form.Group controlId="profile-f16">
                 <Form.Label className="small" style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                 <PasswordInput value={destroyThresholdPw}
                   onChange={e => setDestroyThresholdPw(e.target.value)}
@@ -1878,7 +1878,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                       </p>
                     )}
                     {releaseError && <Alert variant="danger">{releaseError}</Alert>}
-                    <Form.Group className="mb-3" style={{ maxWidth: 420 }}>
+                    <Form.Group controlId="profile-f17" className="mb-3" style={{ maxWidth: 420 }}>
                       <Form.Label style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                       <PasswordInput value={releaseSetupPw}
                         onChange={e => setReleaseSetupPw(e.target.value)}
@@ -1904,7 +1904,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
                       again later, which issues a new code.
                     </p>
                     {releaseError && <Alert variant="danger">{releaseError}</Alert>}
-                    <Form.Group className="mb-3" style={{ maxWidth: 420 }}>
+                    <Form.Group controlId="profile-f18" className="mb-3" style={{ maxWidth: 420 }}>
                       <Form.Label style={{ fontWeight: 600 }}>Current vault password</Form.Label>
                       <PasswordInput value={releaseDisablePw}
                         onChange={e => setReleaseDisablePw(e.target.value)}
@@ -1989,7 +1989,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
             </Row>
           </div>
 
-          <Form.Group className="mb-3">
+          <Form.Group controlId="profile-f19" className="mb-3">
             <Form.Label style={{ fontWeight: 600 }}>How long before your contacts are notified?</Form.Label>
             <Form.Select value={timerMonths} onChange={e => setTimerMonths(Number(e.target.value))}
               style={{ maxWidth: 280 }}>
@@ -2118,7 +2118,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
               This will permanently delete everything. Are you sure?
             </p>
             {deleteError && <Alert variant="danger" className="py-2 small">{deleteError}</Alert>}
-            <Form.Group className="mb-3">
+            <Form.Group controlId="profile-f20" className="mb-3">
               <Form.Label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Your account password</Form.Label>
               <PasswordInput
                 placeholder="Confirm with your account password"
@@ -2128,7 +2128,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
               />
             </Form.Group>
             {vaultExists && (
-              <Form.Group className="mb-3">
+              <Form.Group controlId="profile-f21" className="mb-3">
                 <Form.Label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Your vault password</Form.Label>
                 <PasswordInput
                   placeholder="Required because you have a vault set up"

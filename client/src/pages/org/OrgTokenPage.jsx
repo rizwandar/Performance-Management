@@ -115,15 +115,15 @@ export default function OrgTokenPage() {
             <strong>{info.org_name}</strong> has invited you to complete an end-of-life plan. They will never see or set your password.
           </p>
           <Form onSubmit={completeSignup}>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgtoken-f1" className="mb-3">
               <Form.Label>Name</Form.Label>
               <Form.Control value={name} onChange={e => setName(e.target.value)} required />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgtoken-f2" className="mb-3">
               <Form.Label>Email</Form.Label>
               <Form.Control value={info.email} disabled />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgtoken-f3" className="mb-3">
               <Form.Label>Choose a password</Form.Label>
               <PasswordInput value={password} onChange={e => setPassword(e.target.value)} required minLength={8} />
             </Form.Group>
