@@ -231,7 +231,7 @@ router.post('/register', registerRules, validate, async (req, res) => {
     const verifyLink = `${clientUrl}/verify-email?token=${verifyToken}`;
     sendEmail({
       to:      email,
-      subject: 'Please verify your email address — In Good Hands',
+      subject: 'Please verify your email address for In Good Hands',
       html:    emailVerificationEmail({ name, verifyLink }),
     }).catch(err => console.error('[auth] Verification email failed:', err.message));
 
@@ -606,7 +606,7 @@ router.post('/resend-verification', auth, async (req, res) => {
   try {
     await sendEmail({
       to:      user.email,
-      subject: 'Verify your email address — In Good Hands',
+      subject: 'Verify your email address for In Good Hands',
       html:    emailVerificationEmail({ name: user.name, verifyLink }),
     });
     res.json({ success: true });
