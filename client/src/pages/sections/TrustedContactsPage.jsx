@@ -389,7 +389,7 @@ export default function TrustedContactsPage() {
                 was nothing for the user to decide. It was also the control
                 that made the old 3-position database constraint reachable. */}
             <Col xs={12} sm={6}>
-              <Form.Group>
+              <Form.Group controlId="trustedcontacts-f1">
                 <Form.Label>Full name <span style={{ color: 'red' }}>*</span></Form.Label>
                 <Form.Control value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
@@ -397,7 +397,7 @@ export default function TrustedContactsPage() {
               </Form.Group>
             </Col>
             <Col xs={12} sm={6}>
-              <Form.Group>
+              <Form.Group controlId="trustedcontacts-f2">
                 <Form.Label>Relationship</Form.Label>
                 <Form.Control value={form.relationship}
                   onChange={e => setForm(f => ({ ...f, relationship: e.target.value }))}
@@ -405,7 +405,7 @@ export default function TrustedContactsPage() {
               </Form.Group>
             </Col>
             <Col xs={12} sm={6}>
-              <Form.Group>
+              <Form.Group controlId="trustedcontacts-f3">
                 <Form.Label>Email address</Form.Label>
                 <Form.Control type="email" value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
@@ -413,7 +413,7 @@ export default function TrustedContactsPage() {
               </Form.Group>
             </Col>
             <Col xs={12} sm={6}>
-              <Form.Group>
+              <Form.Group controlId="trustedcontacts-f4">
                 <Form.Label>Phone number</Form.Label>
                 <Form.Control value={form.phone}
                   onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
@@ -421,7 +421,7 @@ export default function TrustedContactsPage() {
               </Form.Group>
             </Col>
             <Col xs={12}>
-              <Form.Group>
+              <Form.Group controlId="trustedcontacts-f5">
                 <div className="d-flex justify-content-between align-items-center">
                   <Form.Label className="mb-0">Personal message</Form.Label>
                   <DictateButton dictation={inviteMessageDictation} />

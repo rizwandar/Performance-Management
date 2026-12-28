@@ -38,18 +38,19 @@ export default function SecurityPage() {
       </>)}
 
       {section('vault', '3. The Digital Vault', <>
-        {p('Your digital credentials, legal document records, financial affairs, property and possessions, and practical household information are all protected by a separate vault password, in addition to your account password. These sections use field-level encryption:')}
+        {p('Your digital credentials, legal document records, financial affairs, property and possessions, practical household information and donation preferences are all protected by a separate vault password, in addition to your account password. These sections use field-level encryption:')}
         {li([
           'Vault data is encrypted with AES-256-GCM, an authenticated encryption algorithm that detects tampering as well as protecting confidentiality.',
           'The encryption key is derived from your vault password using scrypt, a memory-hard key derivation function designed to resist brute-force attacks.',
           'Your vault password itself is never transmitted to us in a form we store, and it is never saved in our database, not even hashed. It exists only for the moment it is needed to derive the encryption key.',
-          'Each encrypted value has its own random initialisation vector and authentication tag, so identical values do not produce identical ciphertext.',
+          'Each encrypted value has its own random initialization vector and authentication tag, so identical values do not produce identical ciphertext.',
         ])}
         {p('When you set up your vault, you choose what happens if you ever forget the password, and you can change this choice any time from Profile > Vault Settings:')}
         {li([
           'Full reset only (default): we never store your vault password, so we cannot recover it for you. If it is lost, your vault must be reset, which permanently deletes vault-protected content. This is the strongest guarantee: a breach of our database alone can never expose your vault data.',
           'Recovery via security questions (optional): you set up 3-5 vault-specific security questions. If you forget your password, answering at least 3 of them correctly recovers access without deleting anything. Choosing this option means your vault confidentiality is only as strong as those answers, not "even we cannot read it" - a database breach combined with guessable or known answers could expose your vault data. We never store the answers themselves, only encrypted material that can only be unlocked by supplying at least 3 correct answers.',
         ])}
+        {p('Vault release (optional, off unless you set it up): if you want your Legacy Contact to be able to open your vault after your death, you can turn on vault release. We then store one sealed copy of your vault key, locked with a release code that we show you once and never store, log or email. Without that code the sealed copy is unreadable to us. Your Legacy Contact can use it only after reporting your passing and waiting out a challenge period, during which simply signing in cancels the release. You can turn it off at any time, which deletes the sealed copy.')}
         {p('This field-level encryption applies to the text you enter directly (credentials, document details, notes). Files you upload as attachments (for example, a scanned document or photo) are handled differently: see "Infrastructure" below for how those are protected.')}
       </>)}
 

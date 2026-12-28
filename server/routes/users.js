@@ -68,7 +68,7 @@ router.get('/me', auth, async (req, res) => {
            emergency_contact_relationship, emergency_contact_notes,
            marital_status, spouse_name, spouse_phone, spouse_email, spouse_is_executor,
            songs_enabled, bucket_list_enabled, is_admin, created_at,
-           security_question
+           security_question, email_verified
     FROM users WHERE id = $1
   `, [req.user.id]);
   if (!user) return res.status(404).json({ error: 'User not found' });

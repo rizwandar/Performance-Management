@@ -67,7 +67,7 @@ export default function DoctorsPage() {
         eyebrow="Your Wishes"
         headline="Your care team, easy to find"
         highlight="easy to find"
-        subtext="Your GP, specialists, and preferred hospital, so your loved ones and any medical team can reach the right people quickly."
+        subtext="Your primary care doctor, specialists, and preferred hospital, so your loved ones and any medical team can reach the right people quickly."
         secondaryAction={<ShareSectionTrigger section="doctors" sectionLabel="Doctors" />}
       />
 
@@ -91,18 +91,18 @@ export default function DoctorsPage() {
 
           <Row className="g-3 mb-3">
             <Col md={6}>
-              <Form.Label>GP / Doctor name</Form.Label>
+              <Form.Label>Primary doctor name</Form.Label>
               <Form.Control value={form.gp_name} onChange={set('gp_name')}
                 placeholder="e.g. Dr Jane Smith" />
             </Col>
             <Col md={6}>
-              <Form.Label>GP phone</Form.Label>
+              <Form.Label>Primary doctor phone</Form.Label>
               <Form.Control value={form.gp_phone} onChange={set('gp_phone')}
                 placeholder="e.g. (03) 9123 4567" />
             </Col>
           </Row>
 
-          <Form.Group>
+          <Form.Group controlId="doctors-f1">
             <Form.Label>Preferred hospital</Form.Label>
             <Form.Control value={form.hospital_preference} onChange={set('hospital_preference')}
               placeholder="e.g. Royal Melbourne Hospital" />

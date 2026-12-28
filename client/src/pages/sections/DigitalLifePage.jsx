@@ -358,7 +358,7 @@ export default function DigitalLifePage() {
               </Col>
             </Row>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="digitallife-f1" className="mb-3">
               <Form.Label>Username or email</Form.Label>
               <Form.Control
                 value={form.username}
@@ -368,7 +368,7 @@ export default function DigitalLifePage() {
               />
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="digitallife-f2" className="mb-3">
               <Form.Label>Password</Form.Label>
               <PasswordInput
                 value={form.password}
@@ -378,7 +378,7 @@ export default function DigitalLifePage() {
               />
             </Form.Group>
 
-            <Form.Group>
+            <Form.Group controlId="digitallife-f3">
               <Form.Label>Notes</Form.Label>
               <Form.Control
                 as="textarea" rows={2}
@@ -397,8 +397,6 @@ export default function DigitalLifePage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="digital_credentials" />
 

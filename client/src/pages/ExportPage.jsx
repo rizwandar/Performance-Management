@@ -254,7 +254,7 @@ export default function ExportPage() {
         ) : (
           <>
             {/* Vault password input */}
-            <Form.Group style={{ marginBottom: 16 }}>
+            <Form.Group controlId="export-f1" style={{ marginBottom: 16 }}>
               <Form.Label style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--green-900)', marginBottom: 6 }}>
                 Your vault password
               </Form.Label>

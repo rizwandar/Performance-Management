@@ -58,7 +58,7 @@ export const SECTIONS = [
   {
     id: 'legacy_contact', label: 'Legacy Contact',
     icon: '🗝️', route: '/sections/legacy-contact', group: 'people',
-    description: 'The one person who speaks for you when you cannot: notified first, able to confirm your passing, and the only one who can ever open your vault.',
+    description: 'The one person who speaks for you when you cannot: notified first, able to confirm your passing, and, if you set up vault release, the one person who can open your vault.',
   },
   {
     id: 'emergency_contact', label: 'Emergency Contact',
@@ -95,12 +95,12 @@ export const SECTIONS = [
   {
     id: 'medical_records', label: 'Medical Records',
     icon: '🏥', route: '/sections/medical-records', group: 'wishes',
-    description: 'Your advance care directive, DNR preference, current medications, and conditions your carers should know.',
+    description: 'Your advance care directive, DNR preference, current medications, and conditions your caregivers should know.',
   },
   {
     id: 'doctors', label: 'Doctors',
     icon: '🩺', route: '/sections/doctors', group: 'wishes',
-    description: 'Your GP, specialists, and preferred hospital, so your care team is easy to find in a hurry.',
+    description: 'Your primary care doctor, specialists, and preferred hospital, so your care team is easy to find in a hurry.',
   },
 
   // ── Your Affairs ───────────────────────────────────────────────────────────
@@ -117,7 +117,7 @@ export const SECTIONS = [
   {
     id: 'financial_items', label: 'Financial Affairs',
     icon: '💼', route: '/sections/financial-affairs', group: 'affairs', vaultProtected: true,
-    description: 'Your accounts, investments, insurance policies, and financial affairs, all in one place.',
+    description: 'Your accounts, investments, debts, and financial affairs, all in one place.',
   },
   {
     id: 'legal_documents', label: 'Personal & Legal Documents',

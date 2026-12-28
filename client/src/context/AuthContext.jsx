@@ -196,6 +196,22 @@ export function AuthProvider({ children }) {
       .then(r => setCsrfToken(r.data?.csrf_token))
       .catch(() => {/* left null - the interceptor's session_expired handling covers a truly dead session */})
       .finally(() => setSessionVerified(true))
+    // The cached user is a snapshot from login, so a flag that changes later
+    // (verifying the email from the link, possibly on another device) stayed
+    // stale and the "please verify" banner never went away. Refresh just that
+    // flag from the live record once per load.
+    axios.get(`${import.meta.env.VITE_API_URL}/users/me`)
+      .then(r => {
+        const verified = r.data?.email_verified
+        if (verified === undefined) return
+        setUser(prev => {
+          if (!prev || prev.email_verified === verified) return prev
+          const next = { ...prev, email_verified: verified }
+          localStorage.setItem('user', JSON.stringify(next))
+          return next
+        })
+      })
+      .catch(() => {/* best-effort, same as above */})
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

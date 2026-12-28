@@ -60,8 +60,8 @@ const SINGLE_FIELDS = {
     ['notes',              'Additional notes'],
   ],
   doctors: [
-    ['gp_name',                'GP name'],
-    ['gp_phone',                'GP phone'],
+    ['gp_name',                'Primary doctor name'],
+    ['gp_phone',                'Primary doctor phone'],
     ['hospital_preference',    'Hospital preference'],
   ],
   medical_records: [

@@ -191,13 +191,13 @@ export default function InsurancePage() {
                   placeholder="Agent or company contact details" />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="insurance-f1" className="mb-3">
               <Form.Label>Beneficiary</Form.Label>
               <Form.Control value={form.beneficiary}
                 onChange={e => setForm({ ...form, beneficiary: e.target.value })}
                 placeholder="Who this policy benefits" />
             </Form.Group>
-            <Form.Group>
+            <Form.Group controlId="insurance-f2">
               <Form.Label>Notes</Form.Label>
               <Form.Control as="textarea" rows={2} value={form.notes}
                 onChange={e => setForm({ ...form, notes: e.target.value })}
@@ -213,8 +213,6 @@ export default function InsurancePage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="insurance_items" />
 

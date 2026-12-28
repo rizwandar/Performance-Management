@@ -41,7 +41,7 @@ export default function VaultRecoverForm({ questions, onRecovered, onCancel }) {
       {error && <Alert variant="danger">{error}</Alert>}
 
       {questions.map(q => (
-        <Form.Group className="mb-3" key={q.question_index}>
+        <Form.Group controlId="vaultrecoverform-f1" className="mb-3" key={q.question_index}>
           <Form.Label>{q.question_text}</Form.Label>
           <Form.Control
             type="text"
@@ -55,12 +55,12 @@ export default function VaultRecoverForm({ questions, onRecovered, onCancel }) {
 
       <hr />
 
-      <Form.Group className="mb-3">
+      <Form.Group controlId="vaultrecoverform-f2" className="mb-3">
         <Form.Label style={{ fontWeight: 600 }}>New vault password</Form.Label>
         <PasswordInput value={newPw} onChange={e => setNewPw(e.target.value)}
           placeholder="At least 8 characters" />
       </Form.Group>
-      <Form.Group className="mb-4">
+      <Form.Group controlId="vaultrecoverform-f3" className="mb-4">
         <Form.Label style={{ fontWeight: 600 }}>Confirm new password</Form.Label>
         <PasswordInput value={newPwConfirm} onChange={e => setNewPwConfirm(e.target.value)}
           placeholder="Type it again" />

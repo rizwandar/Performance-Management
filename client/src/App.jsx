@@ -376,7 +376,7 @@ function SiteFooter() {
       padding: '48px 0 24px',
     }}>
       <div className="container" style={{ maxWidth: 960 }}>
-        <div className="row g-5 mb-4">
+        <div className="row gx-4 gy-5 mb-4">
 
           {/* Left column — about & legal links */}
           <div className="col-12 col-md-5">
@@ -910,6 +910,8 @@ function AppContent() {
 
           {/* Dashboard */}
           <Route path="/profile" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+          {/* Common guesses at the dashboard URL land on it rather than a 404. */}
+          <Route path="/dashboard" element={<Navigate to="/profile" replace />} />
 
           {/* User profile / settings */}
           <Route path="/profile/settings" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

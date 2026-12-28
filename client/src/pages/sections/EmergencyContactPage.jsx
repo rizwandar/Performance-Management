@@ -97,7 +97,7 @@ export default function EmergencyContactPage() {
                   placeholder="email@example.com" />
               </Col>
             </Row>
-            <Form.Group className="mb-4">
+            <Form.Group controlId="emergencycontact-f1" className="mb-4">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Notes</Form.Label>
                 <DictateButton dictation={notesDictation} />

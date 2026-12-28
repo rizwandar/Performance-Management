@@ -229,7 +229,7 @@ export default function LastMomentsPage() {
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form>
-        <Form.Group className="mb-4">
+        <Form.Group controlId="lastmoments-f1" className="mb-4">
           <div className="d-flex justify-content-between align-items-center mb-1">
             <Form.Label className="mb-0" style={{ fontWeight: 600, color: 'var(--green-900)' }}>Your words</Form.Label>
             <DictateButton dictation={dictation} />
@@ -288,7 +288,7 @@ export default function LastMomentsPage() {
           )}
         </Form.Group>
 
-        <Form.Group className="mb-4">
+        <Form.Group controlId="lastmoments-f2" className="mb-4">
           <div className="d-flex justify-content-between align-items-center mb-1">
             <Form.Label className="mb-0" style={{ fontWeight: 600, color: 'var(--green-900)', fontSize: '0.9rem' }}>Notes</Form.Label>
             <DictateButton dictation={notesDictation} />

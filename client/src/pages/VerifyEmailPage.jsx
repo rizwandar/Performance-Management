@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { Spinner } from 'react-bootstrap'
 import axios from 'axios'
+import { useAuth } from '../context/AuthContext'
 
 const API = import.meta.env.VITE_API_URL
 
@@ -11,6 +12,7 @@ export default function VerifyEmailPage() {
 
   const [status, setStatus] = useState('loading') // 'loading' | 'success' | 'already' | 'error'
   const [errorMsg, setErrorMsg] = useState('')
+  const { user, login } = useAuth()
 
   useEffect(() => {
     if (!token) {
@@ -19,11 +21,17 @@ export default function VerifyEmailPage() {
       return
     }
     axios.get(`${API}/auth/verify-email/${token}`)
-      .then(r => setStatus(r.data.already ? 'already' : 'success'))
+      .then(r => {
+        setStatus(r.data.already ? 'already' : 'success')
+        // Clear the 'please verify' banner straight away when the person who
+        // clicked the link is already signed in to this account.
+        if (user && !user.email_verified) login({ ...user, email_verified: 1 })
+      })
       .catch(err => {
         setStatus('error')
         setErrorMsg(err.response?.data?.error || 'We could not verify your email. Please try again or request a new link.')
       })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token])
 
   return (
@@ -50,8 +58,8 @@ export default function VerifyEmailPage() {
               Your email address has been confirmed. Your account is now fully active.
               We've also sent you a welcome email.
             </p>
-            <Link to="/login" className="btn btn-primary">
-              Sign in to your account
+            <Link to={user ? '/profile' : '/login'} className="btn btn-primary">
+              {user ? 'Go to my plans' : 'Sign in to your account'}
             </Link>
           </div>
         )}
@@ -66,10 +74,10 @@ export default function VerifyEmailPage() {
               Already verified
             </h4>
             <p className="text-muted mb-4">
-              Your email address is already verified. You can sign in to continue.
+              Your email address is already verified.{user ? '' : ' You can sign in to continue.'}
             </p>
-            <Link to="/login" className="btn btn-primary">
-              Sign in
+            <Link to={user ? '/profile' : '/login'} className="btn btn-primary">
+              {user ? 'Go to my plans' : 'Sign in'}
             </Link>
           </div>
         )}

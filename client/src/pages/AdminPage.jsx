@@ -2700,12 +2700,12 @@ export default function AdminPage() {
             Set a new password for <strong>{resetPwUser?.name}</strong>. They will need to use this to log in.
           </p>
           {resetPwError && <div className="alert alert-danger py-2 small">{resetPwError}</div>}
-          <Form.Group className="mb-2">
+          <Form.Group controlId="admin-f1" className="mb-2">
             <Form.Label className="small">New password</Form.Label>
             <PasswordInput size="sm" placeholder="Min. 8 characters"
               value={resetPwValue} onChange={e => setResetPwValue(e.target.value)} autoFocus />
           </Form.Group>
-          <Form.Group>
+          <Form.Group controlId="admin-f2">
             <Form.Label className="small">Confirm new password</Form.Label>
             <PasswordInput size="sm" placeholder="Repeat password"
               value={resetPwConfirm} onChange={e => setResetPwConfirm(e.target.value)}

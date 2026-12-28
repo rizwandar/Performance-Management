@@ -185,14 +185,14 @@ export default function UnfinishedBusinessPage() {
         <Modal.Body>
           {error && <Alert variant="danger">{error}</Alert>}
           <Form>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="unfinishedbusiness-f1" className="mb-3">
               <Form.Label>Person or topic <span style={{ color: 'var(--danger)' }}>*</span></Form.Label>
               <Form.Control value={form.name}
                 onChange={e => setForm({ ...form, name: e.target.value })}
                 placeholder="Name of the person, or a short topic, e.g. My brother, The old business partnership"
                 autoFocus />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="unfinishedbusiness-f2" className="mb-3">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">What's unfinished</Form.Label>
                 <DictateButton dictation={descriptionDictation} />
@@ -207,7 +207,7 @@ export default function UnfinishedBusinessPage() {
               />
               {descriptionDictation.supported && <DictationDisclosure />}
             </Form.Group>
-            <Form.Group>
+            <Form.Group controlId="unfinishedbusiness-f3">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Additional notes</Form.Label>
                 <DictateButton dictation={notesDictation} />
@@ -227,8 +227,6 @@ export default function UnfinishedBusinessPage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="unfinished_business" />
 

@@ -185,7 +185,7 @@ export default function DonationBankPage() {
             </Form.Group>
 
             {(form.organ_donation === 'yes' || form.organ_donation === 'some') && (
-              <Form.Group>
+              <Form.Group controlId="donationbank-f1">
                 <Form.Label>Details</Form.Label>
                 <Form.Control as="textarea" rows={2} value={form.organ_donation_details}
                   onChange={e => setForm(f => ({ ...f, organ_donation_details: e.target.value }))}

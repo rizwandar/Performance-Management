@@ -130,7 +130,7 @@ export default function RegisterOrganizationPage() {
 
           {error && <Alert variant="danger">{error}</Alert>}
           <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="registerorganization-f1" className="mb-3">
               <Form.Label>Organization name</Form.Label>
               <Form.Control value={form.org_name} onChange={e => setForm({ ...form, org_name: e.target.value })} required />
             </Form.Group>

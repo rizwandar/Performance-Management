@@ -109,10 +109,10 @@ export default function MedicalRecordsPage() {
             onChange={set('advance_care_directive')}
           />
           {form.advance_care_directive && (
-            <Form.Group className="mb-3">
+            <Form.Group controlId="medicalrecords-f1" className="mb-3">
               <Form.Label>Where is it kept?</Form.Label>
               <Form.Control value={form.directive_location} onChange={set('directive_location')}
-                placeholder="e.g. With my GP, in my filing cabinet at home" />
+                placeholder="e.g. With my doctor, in my filing cabinet at home" />
             </Form.Group>
           )}
 
@@ -142,27 +142,27 @@ export default function MedicalRecordsPage() {
         <div style={{ background: 'var(--parchment)', borderRadius: 10, padding: '20px 24px', marginBottom: 24 }}>
           <h6 style={{ color: 'var(--green-900)', marginBottom: 16 }}>Medical Information</h6>
           <p className="text-muted small mb-3">
-            This information helps carers and loved ones act quickly in an emergency.
+            This information helps caregivers and loved ones act quickly in an emergency.
           </p>
 
-          <Form.Group className="mb-3">
+          <Form.Group controlId="medicalrecords-f2" className="mb-3">
             <Form.Label>Current medications</Form.Label>
             <Form.Control as="textarea" rows={3} value={form.current_medications}
               onChange={set('current_medications')}
               placeholder="List any regular medications, dosages, and prescribing doctors..." />
           </Form.Group>
 
-          <Form.Group className="mb-3">
+          <Form.Group controlId="medicalrecords-f3" className="mb-3">
             <Form.Label>Medical conditions or allergies</Form.Label>
             <Form.Control as="textarea" rows={3} value={form.medical_conditions}
               onChange={set('medical_conditions')}
               placeholder="Significant medical history, conditions, or allergies to be aware of..." />
           </Form.Group>
 
-          <Form.Group>
+          <Form.Group controlId="medicalrecords-f4">
             <Form.Label>Additional notes</Form.Label>
             <Form.Control as="textarea" rows={2} value={form.notes} onChange={set('notes')}
-              placeholder="Anything else your loved ones or carers should know..." />
+              placeholder="Anything else your loved ones or caregivers should know..." />
           </Form.Group>
         </div>
 

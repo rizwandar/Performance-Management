@@ -99,7 +99,7 @@ export default function LoginPage() {
             </Alert>
           )}
           <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="login-f1" className="mb-3">
               <Form.Label>Email</Form.Label>
               <Form.Control
                 type="text"
@@ -110,7 +110,7 @@ export default function LoginPage() {
                 autoComplete="username"
               />
             </Form.Group>
-            <Form.Group className="mb-4">
+            <Form.Group controlId="login-f2" className="mb-4">
               <Form.Label>Password</Form.Label>
               <PasswordInput
                 value={form.password}

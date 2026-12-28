@@ -189,17 +189,17 @@ export default function OrgSettingsPage() {
             <img src={settings.logo_url} alt="" width="48" height="48" style={{ borderRadius: 8, border: '1px solid var(--border)', background: '#fff' }} />
           )}
           {isOrgAdmin && (
-            <Form.Group>
+            <Form.Group controlId="orgsettings-f1">
               <Form.Label className="small fw-bold mb-1">Logo</Form.Label>
               <Form.Control type="file" size="sm" disabled={uploadingLogo} accept="image/svg+xml,image/png,image/jpeg,image/webp" onChange={uploadLogo} />
             </Form.Group>
           )}
         </div>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgsettings-f2" className="mb-3">
           <Form.Label className="small fw-bold">Organization name</Form.Label>
           <Form.Control size="sm" disabled={!isOrgAdmin} value={profileForm.name} onChange={e => setProfileForm({ ...profileForm, name: e.target.value })} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgsettings-f3" className="mb-3">
           <Form.Label className="small fw-bold">About (shown to your customers)</Form.Label>
           <Form.Control as="textarea" rows={2} size="sm" disabled={!isOrgAdmin} value={profileForm.about} onChange={e => setProfileForm({ ...profileForm, about: e.target.value })} />
         </Form.Group>

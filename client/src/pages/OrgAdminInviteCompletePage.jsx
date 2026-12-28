@@ -99,11 +99,11 @@ export default function OrgAdminInviteCompletePage() {
               </Row>
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgadmininvitecomplete-f1" className="mb-3">
               <Form.Label>Email</Form.Label>
               <Form.Control value={info.email} disabled />
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgadmininvitecomplete-f2" className="mb-3">
               <Form.Label>Choose a password</Form.Label>
               <PasswordInput value={password} onChange={e => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" />
             </Form.Group>

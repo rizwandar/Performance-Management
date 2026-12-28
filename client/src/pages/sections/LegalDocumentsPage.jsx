@@ -341,7 +341,7 @@ export default function LegalDocumentsPage() {
                 </div>
               )}
             </Form.Group>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="legaldocuments-f1" className="mb-3">
               <Form.Label>Title or description <span style={{ color: 'var(--danger)' }}>*</span></Form.Label>
               <Form.Control
                 value={form.title}
@@ -367,7 +367,7 @@ export default function LegalDocumentsPage() {
                 />
               </Col>
             </Row>
-            <Form.Group>
+            <Form.Group controlId="legaldocuments-f2">
               <Form.Label>Notes</Form.Label>
               <Form.Control
                 as="textarea" rows={3}
@@ -386,8 +386,6 @@ export default function LegalDocumentsPage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="legal_documents" />
 

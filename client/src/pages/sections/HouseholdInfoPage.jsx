@@ -346,12 +346,12 @@ export default function HouseholdInfoPage() {
                   placeholder="Account #, policy #, alarm code, etc." />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="householdinfo-f1" className="mb-3">
               <Form.Label>Contact phone or email</Form.Label>
               <Form.Control value={form.contact} onChange={e => setForm({ ...form, contact: e.target.value })}
                 placeholder="e.g. 13 24 61 or support@provider.com" />
             </Form.Group>
-            <Form.Group>
+            <Form.Group controlId="householdinfo-f2">
               <Form.Label>Notes</Form.Label>
               <Form.Control as="textarea" rows={2} value={form.notes}
                 onChange={e => setForm({ ...form, notes: e.target.value })}
@@ -367,8 +367,6 @@ export default function HouseholdInfoPage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="household_info" />
 

@@ -268,13 +268,13 @@ export default function PeopleToNotifyPage() {
                   placeholder="e.g. 0400 123 456" />
               </Col>
             </Row>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="peopletonotify-f1" className="mb-3">
               <Form.Label>Who will notify them?</Form.Label>
               <Form.Control value={form.notified_by} onChange={e => setForm({ ...form, notified_by: e.target.value })}
                 placeholder="e.g. My daughter Sarah, my solicitor" />
               <Form.Text className="text-muted">Name the person responsible for making this call.</Form.Text>
             </Form.Group>
-            <Form.Group>
+            <Form.Group controlId="peopletonotify-f2">
               <div className="d-flex justify-content-between align-items-center">
                 <Form.Label className="mb-0">Notes</Form.Label>
                 <DictateButton dictation={notesDictation} />
@@ -294,8 +294,6 @@ export default function PeopleToNotifyPage() {
         </Modal.Footer>
       </Modal>
 
-      {success && <Alert variant="success" className="mt-4">{success}</Alert>}
-      {error && !showModal && <Alert variant="danger" className="mt-4">{error}</Alert>}
 
       <ShareSectionHistory section="people_to_notify" />
 

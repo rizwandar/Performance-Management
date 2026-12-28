@@ -35,9 +35,10 @@ export default function LandingPage() {
         </Button>
       </div>
       <p className="mt-5 text-muted" style={{ fontSize: '0.9rem', maxWidth: 480, margin: '2rem auto 0' }}>
-        Everything you record here is private and secure, protected with AES-256-GCM encryption,
-        the same standard used for classified government information and required by law to
-        protect medical records. Share it only with those you choose, and only when you're ready.{' '}
+        Everything you record here is private and travels over an encrypted connection. Your most
+        sensitive details, like your accounts, passwords and legal documents, are sealed with
+        AES-256-GCM encryption under a vault password only you know, so not even we can read them.
+        Share your plans only with those you choose, and only when you're ready.{' '}
         <Link to="/security">Learn more about our security</Link>.
       </p>
     </div>

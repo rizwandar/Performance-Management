@@ -109,11 +109,11 @@ function AddCustomerModal({ show, onHide, locations, onAdded, showAlert }) {
         <Modal.Title style={{ fontSize: '1.1rem', color: 'var(--green-900)' }}>Add Customer</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgcustomers-f1" className="mb-3">
           <Form.Label className="small fw-bold">Name</Form.Label>
           <Form.Control value={name} onChange={e => setName(e.target.value)} />
         </Form.Group>
-        <Form.Group className="mb-3">
+        <Form.Group controlId="orgcustomers-f2" className="mb-3">
           <Form.Label className="small fw-bold">Email</Form.Label>
           <Form.Control type="email" value={email} onChange={e => setEmail(e.target.value)} />
         </Form.Group>
@@ -252,7 +252,7 @@ function CustomerDetailModal({ customer, onHide, showAlert }) {
 
         {canChangeStatus && (
           <>
-            <Form.Group className="mb-3">
+            <Form.Group controlId="orgcustomers-f3" className="mb-3">
               <Form.Label className="small fw-bold">Update status</Form.Label>
               <Form.Select value={status} onChange={e => setStatus(e.target.value)}>
                 <option value="plan_in_progress">Plan In Progress</option>
