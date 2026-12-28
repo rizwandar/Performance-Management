@@ -28,7 +28,6 @@ import PrivacyPage            from './pages/PrivacyPage'
 import DeleteAccountPage      from './pages/DeleteAccountPage'
 import TermsPage              from './pages/TermsPage'
 import AccessibilityPage      from './pages/AccessibilityPage'
-import PricingPage            from './pages/PricingPage'
 import OrgDashboardPage       from './pages/org/OrgDashboardPage'
 import OrgCustomersPage       from './pages/org/OrgCustomersPage'
 import OrgStaffPage           from './pages/org/OrgStaffPage'
@@ -503,7 +502,7 @@ function SiteFooter() {
             <a href="/privacy" style={{ color: 'var(--text-muted)', textDecoration: 'underline' }}>Privacy Policy</a>
           </p>
           <p className="text-muted small mb-0" style={{ fontSize: '0.75rem' }}>
-            Made with care in Canada 🇨🇦 &nbsp;·&nbsp; v{__APP_VERSION__} &nbsp;·&nbsp; Built {new Date(__BUILD_TIME__).toLocaleString('en-CA', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+            v{__APP_VERSION__} &nbsp;·&nbsp; Built {new Date(__BUILD_TIME__).toLocaleString('en-US', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
           </p>
         </div>
       </div>
@@ -898,7 +897,9 @@ function AppContent() {
           <Route path="/accessibility"     element={<AccessibilityPage />} />
           <Route path="/security"          element={<SecurityPage />} />
           <Route path="/faq"               element={<FaqPage />} />
-          <Route path="/pricing"           element={<PricingPage />} />
+          {/* Funeral home (org) pricing is hidden while the org portal is paused
+              (owner, 2026-12-28). pages/PricingPage.jsx is kept for when it resumes. */}
+          <Route path="/pricing"           element={<Navigate to="/" replace />} />
           <Route path="/login"             element={<LoginPage />} />
           <Route path="/register"          element={<RegisterPage />} />
           <Route path="/register/organization" element={<RegisterOrganizationPage />} />

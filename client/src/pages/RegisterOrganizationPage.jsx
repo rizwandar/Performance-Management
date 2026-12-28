@@ -124,7 +124,7 @@ export default function RegisterOrganizationPage() {
               ))}
             </Row>
             <p className="text-muted small mt-2 mb-0">
-              You'll pick your plan on the next step. <Link to="/pricing">Full pricing details</Link>.
+              You'll pick your plan on the next step.
             </p>
           </div>
 
