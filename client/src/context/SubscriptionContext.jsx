@@ -12,12 +12,15 @@ const FREE_SECTION_ROUTES = new Set([
 ])
 
 const SubscriptionContext = createContext({
-  isPremium: true, plan: 'premium', loading: false, signupTrialExpired: false, signupTrialAvailable: false, refresh: () => {},
+  isPremium: true, isPremiumConfirmed: false, plan: null, loading: false, signupTrialExpired: false, signupTrialAvailable: false, refresh: () => {},
 })
 
 export function SubscriptionProvider({ children }) {
   const { user }               = useAuth()
-  const [plan, setPlan]       = useState('premium')
+  // null means not known yet (still loading, or the request failed). It used
+  // to start as, and fall back to, 'premium', which showed every free user a
+  // PREMIUM badge on each page load and permanently whenever the API blipped.
+  const [plan, setPlan]       = useState(null)
   // BIL-08: whether the free no-card signup trial has already ended for this
   // account (and no real subscription has replaced it) - lets locked-section
   // UI say "your trial has ended" instead of the generic Premium-section copy.
@@ -38,7 +41,7 @@ export function SubscriptionProvider({ children }) {
       setSignupTrialExpired(!!r.data.signup_trial_expired)
       setSignupTrialAvailable(!!r.data.signup_trial_available)
     } catch {
-      setPlan('premium') // fail open so existing users are not locked out
+      setPlan(null) // unknown: caps fail open below, but no badge is claimed
     }
     setLoading(false)
   }, [user])
@@ -46,7 +49,10 @@ export function SubscriptionProvider({ children }) {
   useEffect(() => { refresh() }, [refresh])
 
   return (
-    <SubscriptionContext.Provider value={{ isPremium: plan === 'premium', plan, loading, signupTrialExpired, signupTrialAvailable, refresh }}>
+    // isPremium stays fail-open (anything but a confirmed free plan) because it
+    // only decides whether add controls stand down; the server enforces caps.
+    // isPremiumConfirmed is for anything that tells the user what plan they have.
+    <SubscriptionContext.Provider value={{ isPremium: plan !== 'free', isPremiumConfirmed: plan === 'premium', plan, loading, signupTrialExpired, signupTrialAvailable, refresh }}>
       {children}
     </SubscriptionContext.Provider>
   )

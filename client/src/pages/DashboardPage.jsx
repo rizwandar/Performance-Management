@@ -152,7 +152,7 @@ const GROUPS = [
 // ---------------------------------------------------------------------------
 export default function DashboardPage() {
   const { user }       = useAuth()
-  const { isPremium } = useSubscription()
+  const { isPremiumConfirmed } = useSubscription()
   const navigate       = useNavigate()
   const [completion, setCompletion]   = useState({})
   const [loading, setLoading]         = useState(true)
@@ -208,7 +208,7 @@ export default function DashboardPage() {
           }}>
             {isNewUser ? `Welcome, ${user?.name?.split(' ')[0]}` : `Welcome back, ${user?.name?.split(' ')[0]}`}
           </span>
-          {isPremium && (
+          {isPremiumConfirmed && (
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: 5,
               fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.03em',

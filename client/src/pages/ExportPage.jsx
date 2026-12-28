@@ -169,16 +169,17 @@ export default function ExportPage() {
         </h5>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.65, marginBottom: 14 }}>
           This document includes all the sections you've completed: your wishes, the people in
-          your life, your property and financial affairs, your messages, and more. It's a warm,
+          your life, your medical details, your messages, and more. It's a warm,
           comprehensive record that your loved ones can read and hold onto.
         </p>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: 20 }}>
-          Your vault-protected sections (<strong>Personal &amp; Legal Documents</strong> and{' '}
-          <strong>Digital Life</strong>) are not included in this version. They will appear at
+          Your six vault-protected sections (<strong>Legal Documents</strong>, <strong>Financial Affairs</strong>,{' '}
+          <strong>Property</strong>, <strong>Household Info</strong>, <strong>Digital Life</strong> and{' '}
+          <strong>Donation Bank</strong>) are not included in this version. They will appear at
           the end of the document with a note explaining they are securely protected.
         </p>
         <p style={{ fontSize: '0.82rem', color: 'var(--green-800)', marginBottom: 20 }}>
-          ✓ &nbsp;Safe to share with family, your solicitor, or a trusted person.
+          ✓ &nbsp;Safe to share with family, your lawyer, or a trusted person.
         </p>
         <Button
           onClick={handleStandardExport}
@@ -205,7 +206,7 @@ export default function ExportPage() {
         </h5>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.65, marginBottom: 14 }}>
           This version includes everything in the Standard Export, <em>plus</em> your vault-protected
-          sections: your personal and legal documents, and your digital life credentials,
+          sections: your legal documents, finances, property, household details, donation wishes and digital life credentials,
           fully decrypted and printed in the document.
         </p>
 
@@ -238,11 +239,11 @@ export default function ExportPage() {
             borderRadius: 8, padding: '16px 18px',
           }}>
             <p style={{ fontSize: '0.88rem', color: 'var(--green-900)', fontWeight: 600, marginBottom: 6 }}>
-              🔒 This requires a vault password, available only to Premium members
+              🔒 The complete export is part of the Premium plan
             </p>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 14, lineHeight: 1.6 }}>
-              Your vault protects your most sensitive information (legal documents and digital
-              credentials). Setting up a vault, and exporting it, is part of the Premium plan.
+              Your vault is free on every plan. Exporting it, fully decrypted in one PDF, is part of
+              the Premium plan.
             </p>
             <Link to="/upgrade" className="btn btn-sm" style={{
               background: 'var(--btn-cta-bg, var(--green-800))', color: 'var(--btn-cta-color, #fff)', border: 'none',

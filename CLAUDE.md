@@ -20,8 +20,8 @@ Stack: React (web) + Expo/React Native (mobile) + Express (API) + PostgreSQL (da
 All commands run from the repo root unless noted.
 
 ```bash
-# Install all workspaces
-npm install
+# Install client and server, each from its own committed lockfile
+npm run install:all
 
 # Development (run concurrently)
 npm run dev:web        # Vite on :5173
@@ -74,7 +74,10 @@ Do this proactively as a standing habit after any merge to `main`, not just when
 
 ## Architecture
 
-### Monorepo Workspaces
+### Repository layout (not npm workspaces)
+
+**client/ and server/ are independent npm projects, not workspaces of the root (since 2026-12-28).** Each installs from its own committed `package-lock.json`; the root has no dependencies and its lockfile is gitignored. While they were workspaces, running `npm install` inside `client/` or `server/` on a fresh checkout ignored the committed lockfile entirely and resolved everything fresh from the registry, so CI never tested the pinned versions and failed whenever a dependency published a broken release (an AWS SDK release did exactly that on 2026-12-28). It was also the mechanism behind the stale `server/package-lock.json` desync and the 2026-09-25 hoisted-react outage. Do not reintroduce a `workspaces` array. `shared/` is reached by a Vite alias, and its one dependency (`libphonenumber-js`) is aliased to `client/node_modules` in `client/vite.config.js`; a new import in `shared/` needs the same treatment.
+
 - `client/` — React 19 + Vite SPA
 - `server/` — Express 5 REST API
 - `mobile/` — Expo 54 / React Native (Expo Router). **No longer an npm workspace** (removed 2026-09-25) and not built or deployed. The directory is kept for a future mobile effort.
@@ -476,7 +479,7 @@ project ID lives in `mobile/app.json`.
 
 Decided 2026-08-05, and complete for all three environments as of 2026-08-15: secrets moved from plaintext `.env` files / manually-pasted Render dashboard values to [Infisical](https://infisical.com), managed cloud tier. A real Infisical project now holds dev/staging/production environments, each with its own independent values (rotated/de-duplicated 2026-08-13 - `JWT_SECRET` and `RESEND_API_KEY` no longer share values across environments, and dead legacy entries like `DB_PATH`/`SECRET_WEBHOOK_SECRET` have been removed). `server/.env` still works as a local fallback (dotenv doesn't override already-set env vars, so it composes fine with the CLI below) - it isn't being ripped out, just superseded.
 
-- **Local dev:** `npm run dev:server:infisical` (root `package.json`) runs `infisical run --env=dev -- npm run dev --workspace=server`, which injects secrets from the Infisical `dev` environment as process env vars - nothing is written to disk. Requires the Infisical CLI (`npm install -g @infisical/cli`) and `infisical login` once per machine. `.infisical.json` (project ID + default environment slug, no secret values, safe to commit) lives at the repo root once `infisical init` has been run against the real project - currently only present on one machine, not yet committed.
+- **Local dev:** `npm run dev:server:infisical` (root `package.json`) runs `infisical run --env=dev -- npm --prefix server run dev`, which injects secrets from the Infisical `dev` environment as process env vars - nothing is written to disk. Requires the Infisical CLI (`npm install -g @infisical/cli`) and `infisical login` once per machine. `.infisical.json` (project ID + default environment slug, no secret values, safe to commit) lives at the repo root once `infisical init` has been run against the real project - currently only present on one machine, not yet committed.
 - **Staging/production: synced automatically since 2026-08-14 (SEC-17).** Infisical's native Render Secret Sync is connected for both services (one sync per service: `staging-secrets-sync` to `in-good-hands-api-staging`, `in-good-hands-production-secrets-sync` to `performance-api`), with Auto-Sync, Auto-Redeploy and Secret Deletion Protection enabled on each. **Infisical is now the live source of truth: change a staging or production secret in Infisical, not in Render's dashboard**, or the next sync will overwrite the hand-edit. Both syncs were created with "Import Destination Secrets - Prioritize Render Values" on first run, deliberately, so the then-unverified live Render values were preserved rather than being overwritten by a possibly-stale Infisical copy. Before this, Render's dashboard was the real source of truth and Infisical was a hand-maintained shadow copy, which is exactly how `JWT_SECRET` and `RESEND_API_KEY` drifted into duplication unnoticed before the 2026-08-13 rotation.
 - **R2 buckets are separated per environment since 2026-08-15 (SEC-16).** Each environment has its own bucket (`in-good-hands-docs-dev` / `-staging` / `-production`) and its own scoped Cloudflare Account API token (Object Read & Write, applied to exactly one bucket each). Isolation was verified directly: each environment's credentials can list its own bucket and get AccessDenied against the old shared one. The two original shared-bucket tokens have been revoked. The old `in-good-hands-docs` bucket still exists but no live credential can reach it; it is retained as a passive rollback safety net pending an eventual deletion decision. Keep new environments on this pattern: one bucket, one scoped token, never a shared credential.
 - **CI:** no workflow currently needs a real secret (`smoke-test.yml` and `authz-probe.yml` both boot the server with safe, hardcoded CI-only values). If one ever does, the pattern is `Infisical/secrets-action` with OIDC auth and a machine identity scoped to that one project/environment - see [Infisical's GitHub Actions docs](https://infisical.com/docs/integrations/cicd/githubactions) - not a long-lived token sitting in GitHub secrets.

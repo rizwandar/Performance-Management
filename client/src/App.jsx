@@ -525,7 +525,7 @@ function ProtectedRoute({ children, adminOnly = false, allowRoles = null }) {
 function NavBar() {
   const { user, isLoggedIn, isViewAs, logout, sessionVerified } = useAuth()
   const { siteName, logoUrl } = useBranding()
-  const { isPremium } = useSubscription()
+  const { plan, isPremiumConfirmed } = useSubscription()
   const navigate = useNavigate()
 
   const handleLogout = () => {
@@ -570,12 +570,12 @@ function NavBar() {
                         of every page reads as a persistent nag. A plan badge
                         should appear only once someone has actually upgraded,
                         see the Premium badge below. The Upgrade link stays. */}
-                    {!isViewAs && !isPremium && (
+                    {!isViewAs && plan === 'free' && (
                       <Nav.Link as={Link} to="/upgrade" style={{ fontWeight: 600, color: 'var(--gold)' }}>
                         Upgrade
                       </Nav.Link>
                     )}
-                    {!isViewAs && isPremium && (
+                    {!isViewAs && isPremiumConfirmed && (
                       <span
                         title="You have full access to every section"
                         style={{

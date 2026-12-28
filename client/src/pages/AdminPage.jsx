@@ -2826,7 +2826,7 @@ export default function AdminPage() {
                   <div style={{ background: 'var(--parchment)', border: '1px solid var(--border)', borderRadius: 12, padding: '18px 20px', height: '100%' }}>
                     <p className="text-muted small mb-1">{m.label}</p>
                     <p style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--green-900)', marginBottom: 4 }}>
-                      {current ? `v${current.version}` : '—'}
+                      {current ? `v${current.version}` : 'None'}
                     </p>
                     {current && (
                       <p className="text-muted small mb-3">{formatDate(current.released_at)}</p>

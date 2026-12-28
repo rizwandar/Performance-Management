@@ -354,7 +354,7 @@ function generatePdf(data, outputStream) {
      .text('Personal Planning Record', { align: 'center', width: PAGE_W - MARGIN * 2 });
   doc.font(fonts.bold).fontSize(8).fillColor(vaultData ? '#7A5210' : MUTED)
      .text(
-       vaultData ? 'COMPLETE EXPORT — includes vault-protected content' : 'STANDARD EXPORT — excludes vault-protected content',
+       vaultData ? 'COMPLETE EXPORT: includes vault-protected content' : 'STANDARD EXPORT: excludes vault-protected content',
        { align: 'center', width: PAGE_W - MARGIN * 2 }
      );
   doc.moveDown(0.6);
