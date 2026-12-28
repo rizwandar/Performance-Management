@@ -219,7 +219,7 @@ export default function HowToBeRememberedPage() {
         </Button>
       </div>
       {success && <Alert variant="success" className="mt-3">{success}</Alert>}
-      {error   && <Alert variant="danger"  className="mt-3">{error}</Alert>}
+      {!loadFailed && error && <Alert variant="danger" className="mt-3">{error}</Alert>}
 
       <ShareSectionHistory section="how_to_be_remembered" />
 

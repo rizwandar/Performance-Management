@@ -49,6 +49,7 @@ export default function DonationBankPage() {
     axios.post(`${API}/sections/donation-bank/view`, { vault_password: pw })
       .then(r => {
         setLoadFailed(false)
+        setError('')
         if (r.data && (r.data.organ_donation || r.data.organ_donation_details)) {
           setHasData(true)
           setForm({

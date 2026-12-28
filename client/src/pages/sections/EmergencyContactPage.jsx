@@ -71,7 +71,6 @@ export default function EmergencyContactPage() {
         </p>
 
         {success && <Alert variant="success" className="py-2">{success}</Alert>}
-        {error && <Alert variant="danger" className="py-2">{error}</Alert>}
         {error   && <Alert variant="danger"  className="py-2">{error}</Alert>}
 
         {loading ? (
