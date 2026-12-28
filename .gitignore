@@ -1,5 +1,7 @@
 node_modules/
-package-lock.json
+# Only the root lockfile is ignored: the root has no dependencies. client/ and
+# server/ lockfiles are committed and are what CI and Render install from.
+/package-lock.json
 *.db
 
 # Environment files. `.env*` covers every variant (.env.local, .env.production,
