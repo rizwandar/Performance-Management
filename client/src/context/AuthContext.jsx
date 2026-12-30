@@ -58,9 +58,18 @@ export function onVaultSessionInvalidated(handler) {
 // app's own login/etc. calls receive, which an attacker's page can't read
 // (CORS blocks that regardless of cookies riding along). Only mutating
 // requests carry it - GET/HEAD/OPTIONS don't change state.
-axios.interceptors.request.use(config => {
+//
+// After a hard reload the token is re-fetched at boot (see below), and a page
+// that sends a POST on mount (Funeral Wishes lists its photos by POST) used to
+// race that fetch: the POST left without a token, got a 403, and the photos
+// silently failed to load. A mutating request made while that boot fetch is
+// still in flight now waits for it first. Only the boot fetch is awaited, so
+// login and logout, which set or clear the token directly, are unaffected.
+let pendingCsrfFetch = null
+axios.interceptors.request.use(async config => {
   const method = (config.method || 'get').toUpperCase()
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    if (!inMemoryCsrfToken && pendingCsrfFetch) await pendingCsrfFetch
     if (inMemoryCsrfToken) config.headers['X-CSRF-Token'] = inMemoryCsrfToken
   }
   return config
@@ -192,10 +201,14 @@ export function AuthProvider({ children }) {
   // and the existing response interceptor above handles that separately.
   useEffect(() => {
     if (!user) return
-    axios.get(`${import.meta.env.VITE_API_URL}/auth/csrf-token`)
+    const fetchCsrf = axios.get(`${import.meta.env.VITE_API_URL}/auth/csrf-token`)
       .then(r => setCsrfToken(r.data?.csrf_token))
       .catch(() => {/* left null - the interceptor's session_expired handling covers a truly dead session */})
-      .finally(() => setSessionVerified(true))
+      .finally(() => {
+        setSessionVerified(true)
+        if (pendingCsrfFetch === fetchCsrf) pendingCsrfFetch = null
+      })
+    pendingCsrfFetch = fetchCsrf
     // The cached user is a snapshot from login, so a flag that changes later
     // (verifying the email from the link, possibly on another device) stayed
     // stale and the "please verify" banner never went away. Refresh just that
