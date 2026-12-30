@@ -105,9 +105,14 @@ const authLimiter = rateLimit({
     || req.path === '/csrf-token' || req.path === '/logout',
 });
 
+// 500, raised from 200 on 2026-12-30. A page load makes about 10 to 14 API
+// calls in production (measured while recording the intro video), so 200
+// allowed only 15 to 20 page loads per 15 minutes, which an ordinary busy
+// session could exhaust. Credential and vault-password routes keep their own
+// stricter limiters below; this is only the general per-IP ceiling.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 200,
+  max: 500,
   message: { error: 'Too many requests. Please slow down.' },
   standardHeaders: true,
   legacyHeaders: false,
@@ -120,7 +125,7 @@ app.use('/api/org-register/', authLimiter);
 app.use('/api/sections/digital-life/recovery/', authLimiter);
 // Same treatment as recovery directly above, and for the same reason: every
 // mutating route under here takes the vault password, so it is a
-// vault-password guessing surface and must not sit on the looser 200/15min
+// vault-password guessing surface and must not sit on the looser 500/15min
 // API budget.
 //
 // GET is exempt, though. /release/status takes no password, so it is not part
@@ -131,7 +136,7 @@ app.use('/api/sections/digital-life/recovery/', authLimiter);
 // ordinary browsing exhausts the budget, and then a legitimate attempt to
 // arm or re-issue gets a 429. Caught by the end-to-end test for this feature,
 // which locked itself out at request 21. GETs are still covered by the
-// 200/15min apiLimiter above.
+// 500/15min apiLimiter above.
 app.use('/api/sections/digital-life/release/', (req, res, next) => (
   req.method === 'GET' ? next() : authLimiter(req, res, next)
 ));
