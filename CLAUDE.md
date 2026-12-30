@@ -96,7 +96,7 @@ The client and mobile apps import from `@in-good-hands/shared`. The Vite config 
 **Key middleware:**
 - `server/middleware/auth.js` — JWT verification (from an httpOnly cookie for web, or an `Authorization: Bearer` header for mobile, which has no browser cookie jar), attaches `req.user`. Also enforces CSRF (double-submit cookie) on mutating requests authenticated via cookie, and live-checks session_version/is_active/is_admin against the DB (SEC-04/SEC-10)
 - `server/middleware/adminAuth.js` — requires `req.user.role === 'admin'`
-- Rate limiting: 20 req/15 min on auth routes, 200 req/15 min on API routes
+- Rate limiting: 20 req/15 min on auth routes, 500 req/15 min on API routes
 
 **Vault encryption:** `server/lib/vault.js` — AES-256-GCM encryption for digital credentials (Section 3). No server-held key: each encryption key is derived on the fly via scrypt from the user's own vault password (never stored) plus their userId. There is no `VAULT_KEY` env var.
 
