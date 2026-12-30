@@ -201,7 +201,9 @@ export function AuthProvider({ children }) {
   // and the existing response interceptor above handles that separately.
   useEffect(() => {
     if (!user) return
-    const fetchCsrf = axios.get(`${import.meta.env.VITE_API_URL}/auth/csrf-token`)
+    // Capped at 10 seconds: mutating requests wait on this fetch (see the
+    // request interceptor), so a stalled response must not hold them forever.
+    const fetchCsrf = axios.get(`${import.meta.env.VITE_API_URL}/auth/csrf-token`, { timeout: 10000 })
       .then(r => setCsrfToken(r.data?.csrf_token))
       .catch(() => {/* left null - the interceptor's session_expired handling covers a truly dead session */})
       .finally(() => {
