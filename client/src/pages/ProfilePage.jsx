@@ -1970,7 +1970,7 @@ immediately.</strong> Only the most recent code opens the vault.</div>
         <div id="inactivity-timer" style={{ background: 'var(--parchment)', borderRadius: 12, padding: '24px', border: '1px solid var(--border)' }}>
           <h6 style={{ color: 'var(--green-900)', marginBottom: 4 }}>Inactivity Timer</h6>
           <p className="text-muted small mb-4">
-            If you don't log in within this period, your trusted contacts will be notified.
+            If you don't log in within this period, we'll let your Legacy Contact know first (or your trusted contacts, if you haven't chosen a Legacy Contact).
             Logging in resets the timer automatically.
           </p>
 
