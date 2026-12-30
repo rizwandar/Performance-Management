@@ -173,12 +173,12 @@ function inactivityReminderEmail({ name, daysLeft, inactivityPeriodMonths }) {
     <p>Dear ${name},</p>
     <p>${urgency}</p>
     <p>
-      Your ${APP_NAME} account is set to notify your trusted contacts if we don't
+      Your ${APP_NAME} account is set to notify your Legacy Contact (or your trusted contacts, if you haven't chosen one) if we don't
       hear from you within your chosen period of
       <strong>${inactivityPeriodMonths} month${inactivityPeriodMonths === 1 ? '' : 's'}</strong>.
     </p>
     <p>
-      We haven't seen you log in for a while. Your trusted contacts will be notified
+      We haven't seen you log in for a while. They will be notified
       in <strong>${daysText}</strong>, unless you check in.
     </p>
     <p>
