@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@sentry/react": "^11.29.0",
+    "@sentry/react": "^11.30.0",
     "axios": "^1.23.0",
     "bootstrap": "^5.3.8",
     "libphonenumber-js": "^1.13.12",
